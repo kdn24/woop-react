@@ -1,0 +1,18 @@
+#upgrade-div {
+  width: 22%;
+}
+
+#power-upg,
+#rebirth-button {
+  width: 95%;
+  font-size: 3vw;
+  padding: 0;
+}
+
+#power-upg {
+  height: 50%;
+}
+
+#rebirth-button {
+  height: 30%;
+}

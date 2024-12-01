@@ -1,0 +1,7 @@
+#main-header {
+  background-color: var(--header-bg);
+  display: flex;
+  font-size: xx-large;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+}

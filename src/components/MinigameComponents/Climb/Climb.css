@@ -1,0 +1,94 @@
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:400|Raleway:300);
+
+/* Steps */
+#steps-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step {
+  width: 125px;
+  height: 65px;
+  font-size: 30px;
+
+  box-shadow: inset 0 0 0 0 var(--win-bg);
+  transition: box-shadow 0.4s ease-in-out, background-color 0.3s ease-out;
+  transform: scale(1, 1);
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+
+  transition: all 0 s;
+  opacity: 100;
+  border: 0px solid var(--lose-bg);
+  border-radius: 20px;
+  transform: scale(1.1);
+}
+
+.win:disabled.step {
+  box-shadow: inset 0 -65px 0 0 var(--win-bg);
+}
+
+.lose:disabled.step {
+  background-color: var(--lose-bg);
+}
+
+.lose:disabled::before.step {
+  opacity: 0;
+  border-radius: 20px;
+  transform: scale(1.5, 1.5);
+
+  border-width: 3px;
+  transition: all 0.5s;
+}
+
+.super-win:disabled.step {
+  box-shadow: inset 0 -65px 0 0 var(--super-win-bg);
+}
+
+/* Bet Div */
+#bet-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bet-multi {
+  width: 60px;
+  height: 60px;
+  font-size: 20px;
+}
+
+#bet-input {
+  width: 100px;
+  height: 55px;
+  font-size: 20px;
+}
+
+#bet-button {
+  width: 90px;
+  height: 60px;
+  font-size: 20px;
+}
+
+/* Game Div */
+#game-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#keep-button {
+  width: 90px;
+  height: 60px;
+  font-size: 20px;
+}

@@ -1,0 +1,89 @@
+@font-face {
+  font-family: "Typo";
+  src: url("./assets/ARLRDBD.TTF");
+}
+
+:root {
+  --main-text: rgb(13, 13, 13);
+  --main-bg: rgb(86, 86, 86);
+  --level-text: rgb(98, 160, 196);
+  --rebirth-text: #af41d1;
+  --score-text: #5ba76b;
+  --button-bg: rgb(206, 206, 206);
+  --button-hover-bg: rgb(163, 163, 163);
+  --button-border: rgb(47, 47, 47);
+  --disabled-button-bg: rgb(156, 156, 156);
+  --disabled-button-text: rgb(70, 70, 70);
+  --disabled-button-border: rgb(116, 116, 116);
+  --header-bg: rgb(177, 177, 177);
+  --clicker-bg: #f65e5e;
+  --clicker-border: #c44141;
+  --hover-clicker-bg: #ff7e7e;
+  --hover-clicker-border: #b45e5e;
+  --input-bg: rgb(206, 206, 206);
+  --card-bg: rgb(206, 206, 206);
+  --win-bg: rgb(96, 240, 91);
+  --win-border: rgb(71, 207, 66);
+  --safe-bg: rgb(1, 2, 3);
+  --super-win-bg: rgb(222, 185, 51);
+  --lose-bg: rgb(250, 109, 75);
+  --lose-border: rgb(247, 90, 52);
+  --danger-bg: rgb(1, 2, 3);
+
+  font-family: "Typo";
+  color: var(--main-text);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--main-bg);
+  height: 100vh;
+}
+
+button {
+  touch-action: manipulation;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  background-color: var(--button-bg);
+  border-color: var(--button-border);
+  color: var(--main-text);
+  border-radius: 20px;
+  border-width: 0px;
+  margin: 3px;
+}
+
+button:disabled {
+  background-color: var(--disabled-button-bg);
+  color: var(--disabled-button-text);
+  border-color: rgb(116, 116, 116);
+}
+
+button:hover:enabled {
+  background-color: var(--button-hover-bg);
+}
+
+input {
+  background-color: var(--input-bg);
+  color: var(--main-text);
+
+  border-style: solid;
+  border-radius: 20px;
+}
+
+.break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+#game-board {
+  height: 70vh;
+  display: flex;
+  justify-content: space-between;
+}

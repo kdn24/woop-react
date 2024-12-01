@@ -1,0 +1,24 @@
+#clicker-button {
+  padding: 15vh;
+  font-size: 10vw;
+  border-color: var(--clicker-border);
+  border-style: solid;
+  border-width: 15px;
+  border-radius: 250px;
+  background-color: var(--clicker-bg);
+  margin: auto;
+  margin-top: 5vh;
+}
+
+#clicker-button:hover {
+  background-color: var(--hover-clicker-bg);
+  border-color: var(--hover-clicker-border);
+}
+
+::-webkit-scrollbar {
+  background-color: var(--main-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--button-bg);
+}
