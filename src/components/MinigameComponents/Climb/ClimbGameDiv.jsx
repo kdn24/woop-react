@@ -1,20 +1,25 @@
 import { useContext } from "react";
 import { climbVarsContext, climbVarsDispatchContext } from "./Climb";
-import { updateValues, roundTo } from "../../../App";
+import { StatsContext, StatsDispatchContext } from "../../../App";
+import { roundTo } from "../../../App";
 
 const ClimbGameDiv = (props) => {
   const [vars, dispatch] = [
     useContext(climbVarsContext),
     useContext(climbVarsDispatchContext),
   ];
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
 
   function onKeepClicked() {
-    let score = parseInt(localStorage.getItem("score") * 100) / 100;
+    let score = stats.score;
 
     // add winnings to score
-    let new_score = score + vars.bet;
-    localStorage.setItem("score", new_score);
-    updateValues();
+    let newScore = score + vars.bet;
+
+    statsDispatch({ type: "setScore", new: newScore });
 
     props.resetGame();
 

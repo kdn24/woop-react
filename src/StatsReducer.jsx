@@ -1,0 +1,12 @@
+import { roundTo } from "./App";
+
+export function StatsReducer(stats, action) {
+  switch (action.type) {
+    case "setScore":
+      return { ...stats, score: action.new };
+    case "incScore":
+      return { ...stats, score: roundTo(stats.score + action.increment, 2) };
+    case "setCurGame":
+      return { ...stats, curGame: action.new };
+  }
+}

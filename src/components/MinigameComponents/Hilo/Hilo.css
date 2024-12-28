@@ -1,0 +1,23 @@
+#flipped-cards-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  margin: 10px;
+}
+
+#hilo-buttons-div {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#hilo-buttons-div button {
+  width: 120px;
+  height: 100px;
+
+  margin: 20px 10px 10px;
+}

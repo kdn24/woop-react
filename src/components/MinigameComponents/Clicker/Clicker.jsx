@@ -1,29 +1,23 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import "./Clicker.css";
-import { updateValues } from "../../../App";
+import { StatsContext, StatsDispatchContext } from "../../../App";
 
 const Clicker = () => {
-  const [score, setScore] = useState(() => {
-    // Initialize score from localStorage or default to 0
-    const savedScore = localStorage.getItem("score");
-    return savedScore ? parseFloat(savedScore) : 0;
-  });
-
-  // Update localStorage whenever the score changes
-  useEffect(() => {
-    localStorage.setItem("score", score);
-    updateValues();
-  }, [score]);
+  const [clickerPower, setClickerPower] = useState(0.01);
+  const [stats, dispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
 
   // Increment score handler
-  const handleClick = () => {
-    setScore((prevScore) => parseFloat((prevScore + 0.01).toFixed(2)));
-  };
+  function handleClick() {
+    dispatch({ type: "incScore", increment: clickerPower });
+  }
 
   return (
     <div>
       <button id="clicker-button" onClick={handleClick}>
-        +0.01
+        {`+${clickerPower}`}
       </button>
     </div>
   );

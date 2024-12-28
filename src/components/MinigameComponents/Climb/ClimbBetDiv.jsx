@@ -1,11 +1,16 @@
 import { useContext, useEffect, useState } from "react";
 import { climbVarsContext, climbVarsDispatchContext } from "./Climb";
-import { updateValues, roundTo } from "../../../App";
+import { StatsContext, StatsDispatchContext } from "../../../App";
+import { roundTo } from "../../../App";
 
 const ClimbBetDiv = () => {
   const [vars, dispatch] = [
     useContext(climbVarsContext),
     useContext(climbVarsDispatchContext),
+  ];
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
   ];
 
   const [bet, setBet] = useState(() => {
@@ -17,7 +22,7 @@ const ClimbBetDiv = () => {
   const [error, setError] = useState("");
 
   const handleDoubleClick = () => {
-    const score = parseFloat(localStorage.getItem("score")) || 0;
+    const score = stats.score;
     let newBet = roundTo(bet * 2, 2);
 
     if (newBet > score) {
@@ -40,18 +45,18 @@ const ClimbBetDiv = () => {
   };
 
   const handleBetClick = () => {
-    const score = parseFloat(localStorage.getItem("score")) || 0;
+    let score = stats.score;
     if (bet > score) {
       setError("No Overbetting!");
       return;
     }
-
     setError("");
 
-    // Update context and localStorage
+    score = roundTo(score - bet, 2);
+
+    // Update bet and score
     dispatch({ type: "setBet", new: bet });
-    localStorage.setItem("score", roundTo(score - bet, 2));
-    updateValues();
+    statsDispatch({ type: "setScore", new: score });
 
     // Set to game mode
     dispatch({ type: "setGameMode", new: true });
@@ -85,7 +90,7 @@ const ClimbBetDiv = () => {
           BET
         </button>
       </div>
-      {error && <div className="error-message">{error}</div>}
+      {error && <div id="error-message">{error}</div>}
     </>
   );
 };

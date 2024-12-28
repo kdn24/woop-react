@@ -1,0 +1,82 @@
+import { useContext, useState, useEffect } from "react";
+import { hiloVarsContext, hiloVarsDispatchContext } from "./Hilo";
+import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
+
+const HiloBetDiv = ({ startGame }) => {
+  const [vars, dispatch] = [
+    useContext(hiloVarsContext),
+    useContext(hiloVarsDispatchContext),
+  ];
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
+
+  const [initialBet, setInitialBet] = useState(() => {
+    const storedBet = parseFloat(localStorage.getItem("initialBet"));
+    return isNaN(storedBet) ? 50 : roundTo(storedBet, 2);
+  });
+
+  function onDoubleClick() {
+    const score = parseFloat(localStorage.getItem("score")) || 0;
+    const newValue = Math.min(initialBet * 2, score);
+    setInitialBet(roundTo(newValue, 2));
+  }
+
+  function onHalfClick() {
+    setInitialBet(roundTo(initialBet * 0.5 - 0.005, 2));
+  }
+
+  function onBetInputChange(event) {
+    const value = Math.max(0, parseFloat(event.target.value) || 0);
+    setInitialBet(roundTo(value, 2));
+  }
+
+  // updates bet, gameMode, and starts the game
+  function onBetClicked() {
+    const bet = initialBet;
+    const score = stats.score;
+
+    if (bet > score) return; // Prevent overbetting
+
+    startGame();
+
+    let newScore = roundTo(score - bet, 2);
+
+    statsDispatch({ type: "setScore", new: newScore });
+    dispatch({ type: "setBet", new: bet });
+
+    dispatch({ type: "setGameMode", new: true });
+  }
+
+  // set localstorage initial bet on change
+  useEffect(() => {
+    localStorage.setItem("initialBet", initialBet);
+  }, [initialBet]);
+
+  return (
+    <>
+      <div id="bet-div">
+        <div>
+          <button className="bet-multi" onClick={onDoubleClick}>
+            2x
+          </button>
+          <button className="bet-multi" onClick={onHalfClick}>
+            0.5x
+          </button>
+        </div>
+        <input
+          type="number"
+          id="bet-input"
+          onChange={onBetInputChange}
+          value={initialBet.toFixed(2)}
+        />
+        <button id="bet-button" onClick={onBetClicked}>
+          BET
+        </button>
+      </div>
+    </>
+  );
+};
+
+export default HiloBetDiv;

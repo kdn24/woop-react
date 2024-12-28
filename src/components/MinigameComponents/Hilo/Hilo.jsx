@@ -1,0 +1,197 @@
+import { createContext, useReducer, useState } from "react";
+import HiloBetDiv from "./HiloBetDiv";
+import HiloGameDiv from "./HiloGameDiv";
+import Card from "../Blackjack/Card";
+import "./Hilo.css";
+
+const multiplier = 1.25;
+const numToSuit = {
+  0: "c",
+  1: "d",
+  2: "h",
+  3: "s",
+};
+const numToFace = {
+  1: "A",
+  10: "T",
+  11: "J",
+  12: "Q",
+  13: "K",
+};
+const faceToValue = {
+  A: 1,
+  2: 2,
+  3: 3,
+  4: 4,
+  5: 5,
+  6: 6,
+  7: 7,
+  8: 8,
+  9: 9,
+  T: 10,
+  J: 11,
+  Q: 12,
+  K: 13,
+};
+
+function ShuffledDeck() {
+  // create deck of cards
+  let defaultDeck = [];
+
+  for (let i = 1; i < 14; i++) {
+    for (let suit = 0; suit < 4; suit++) {
+      let card_value = i.toString();
+      if (i == 1 || i > 9) {
+        card_value = numToFace[i];
+      }
+      defaultDeck.push([card_value, numToSuit[suit]]);
+    }
+  }
+
+  // Shuffle deck
+  let initDeck = defaultDeck;
+  let newDeck = [];
+
+  for (let i = 0; i < 52; i++) {
+    let rand = Math.floor(Math.random() * initDeck.length);
+    newDeck.push(initDeck[rand]);
+    initDeck.splice(initDeck.indexOf(initDeck[rand]), 1); // remove from default deck
+  }
+  return newDeck;
+}
+
+// REDUCER
+const initialHiloVars = {
+  gameMode: false,
+  bet: 10,
+  cards: [["", ""]],
+};
+
+export const hiloVarsContext = createContext();
+export const hiloVarsDispatchContext = createContext();
+
+function hiloGameReducer(vars, action) {
+  switch (action.type) {
+    case "setBet":
+      return { ...vars, bet: action.new };
+    case "setGameMode":
+      return { ...vars, gameMode: action.new };
+    case "setCards":
+      return { ...vars, cards: action.new };
+    default:
+      throw new Error(`Unknown action type: ${action.type}`);
+  }
+}
+
+const Hilo = () => {
+  const [vars, dispatch] = useReducer(hiloGameReducer, initialHiloVars);
+  const [deck, setDeck] = useState(ShuffledDeck());
+  const [status, setStatus] = useState("neutral");
+
+  function startGame() {
+    dealFirstCard();
+  }
+
+  function resetGame() {
+    setStatus("neutral");
+    dispatch({ type: "setCards", new: [["", ""]] });
+  }
+
+  // deal card; check if lost
+  function onHigherClicked() {
+    let newCards = dealNewCard();
+
+    let curValue = faceToValue[newCards[newCards.length - 1][0]];
+    let prevValue = faceToValue[newCards[newCards.length - 2][0]];
+    if (curValue <= prevValue) {
+      loseGame();
+      return;
+    }
+
+    let newBet = vars.bet;
+    newBet *= multiplier;
+    dispatch({ type: "setBet", new: newBet });
+  }
+
+  // deal card; check if lost
+  function onLowerClicked() {
+    let newCards = dealNewCard();
+
+    let curValue = faceToValue[newCards[newCards.length - 1][0]];
+    let prevValue = faceToValue[newCards[newCards.length - 2][0]];
+    if (curValue >= prevValue) {
+      loseGame();
+      return;
+    }
+
+    let newBet = vars.bet;
+    newBet *= multiplier;
+    dispatch({ type: "setBet", new: newBet });
+  }
+
+  // replace the empty card with an actual card
+  function dealFirstCard() {
+    let newCards = [deck[0]];
+    deck.shift();
+    dispatch({ type: "setCards", new: newCards });
+  }
+
+  // add another card
+  function dealNewCard() {
+    let newCards = vars.cards;
+    newCards.push(deck[0]);
+    deck.shift();
+    dispatch({ type: "setCards", new: newCards });
+    return newCards;
+  }
+
+  // make card color red; set bet to 0
+  function loseGame() {
+    setStatus("lose");
+    dispatch({ type: "setBet", new: 0 });
+  }
+
+  return (
+    <hiloVarsContext.Provider value={vars}>
+      <hiloVarsDispatchContext.Provider value={dispatch}>
+        <div id="hilo-board-div">
+          <div id="flipped-cards-div">
+            {vars.cards.map((card, idx) => (
+              <Card
+                key={`${idx + 1}`}
+                idx={idx + 1}
+                cardValues={card}
+                holder="dealer"
+                status={status}
+                flipped={card[0] == "" ? "flipped" : ""}
+              />
+            ))}
+          </div>
+          <div id="hilo-buttons-div">
+            <button
+              id="high-button"
+              onClick={onHigherClicked}
+              disabled={(status == "lose" ? true : false) || !vars.gameMode}
+            >
+              HIGHER
+            </button>
+            <button
+              id="low-button"
+              onClick={onLowerClicked}
+              disabled={(status == "lose" ? true : false) || !vars.gameMode}
+            >
+              LOWER
+            </button>
+          </div>
+        </div>
+        {vars.gameMode ? (
+          <HiloGameDiv resetGame={resetGame} />
+        ) : (
+          <HiloBetDiv startGame={startGame} />
+        )}
+      </hiloVarsDispatchContext.Provider>
+    </hiloVarsContext.Provider>
+  );
+};
+
+export default Hilo;

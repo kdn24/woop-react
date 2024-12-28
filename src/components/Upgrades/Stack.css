@@ -1,0 +1,105 @@
+#stack-overlay {
+  width: 100%;
+  height: 100%;
+
+  background-color: rgb(117, 117, 117);
+  opacity: 60%;
+
+  position: absolute;
+}
+
+#stack-window {
+  width: 80%;
+  height: 80%;
+  left: calc(20% / 2);
+  top: calc(20% / 2);
+
+  opacity: 100%;
+  background-color: var(--main-bg);
+
+  position: absolute;
+  z-index: 1;
+}
+
+#exit-button {
+  width: 5%;
+  height: 5%;
+  right: 0;
+  top: 0;
+
+  position: absolute;
+}
+
+#stack-stats-div {
+  height: 20%;
+
+  display: flex;
+  justify-content: center;
+
+  color: var(--score-text);
+  font-size: 25px;
+  margin: 1px;
+}
+
+#stack-board {
+  height: calc(80% - 5px);
+  display: flex;
+  justify-content: space-evenly;
+}
+
+#stack-canvas-div {
+  height: calc(100% - 15px);
+  overflow-y: scroll;
+  margin: 0 0 10px;
+}
+
+#stack-canvas {
+  width: calc(100% - 10px);
+  border: solid 5px white;
+}
+
+#store-div {
+  width: 40%;
+  margin: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  overflow-y: scroll;
+}
+
+.item-card {
+  width: 13vw;
+  height: 17vw;
+  margin: 10px auto;
+
+  background-color: var(--disabled-button-bg);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+
+  border-radius: 20px;
+  box-shadow: 0 0 20px 0 var(--disabled-button-bg);
+}
+
+.item-name-label {
+  font-size: 1.2vw;
+  margin: 5px;
+}
+
+.item-price-label {
+  color: var(--score-text);
+  margin: 3px;
+}
+
+.item-img {
+  width: 5vw;
+}
+
+.item-buy-button {
+  width: 4vw;
+  height: 2vw;
+  margin: 2px;
+}

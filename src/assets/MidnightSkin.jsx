@@ -22,4 +22,5 @@ export const MidnightSkin = {
   "lose-bg": "rgb(240, 101, 67)",
   "lose-border": "rgb(237, 70, 29)",
   "danger-bg": "rgb(80, 66, 67)",
+  "super-safe-bg": "rgb(67, 65, 51)",
 };

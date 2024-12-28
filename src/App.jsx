@@ -1,52 +1,13 @@
-import { useState, createContext, useEffect } from "react";
+import { useState, createContext, useEffect, useReducer } from "react";
 import Header from "./components/Header/Header.jsx";
 import StatsDiv from "./components/Stats/Stats.jsx";
 import Upgrades from "./components/Upgrades/Upgrades.jsx";
 import Main from "./components/Main/Main.jsx";
 import Games from "./components/Games/Games.jsx";
+import Stack from "./components/Upgrades/Stack.jsx";
 import { BasicSkin } from "./assets/BasicSkin.jsx";
 import { MidnightSkin } from "./assets/MidnightSkin.jsx";
-
-export function updateValues() {
-  let level = localStorage.getItem("level");
-  let rebirth = localStorage.getItem("rebirth");
-  let score = localStorage.getItem("score");
-  let cost = localStorage.getItem("cost");
-
-  // update stats display
-  document.getElementById("level-display").innerText =
-    "Level:" + level.toString();
-  document.getElementById("rebirth-display").innerText =
-    "Rebirth:" + rebirth.toString();
-  document.getElementById("score-display").innerText =
-    "$" + commaNumber(score.toString());
-
-  // enable upgrade button
-  const upgrade_button = document.getElementById("power-upg");
-  if (score >= cost) {
-    upgrade_button.disabled = false;
-  } else {
-    upgrade_button.disabled = true;
-  }
-  upgrade_button.innerText = "LEVEL UP\n" + cost.toString();
-
-  // enable unlocked games
-  if (rebirth >= 1) {
-    // unlock MINES
-    document.getElementById("mines-mg-button").disabled = false;
-    document.getElementById("mines-mg-button").innerText = "MINES";
-    if (rebirth >= 3) {
-      // unlock BLACKJACK
-      document.getElementById("blackjack-mg-button").disabled = false;
-      document.getElementById("blackjack-mg-button").innerText = "BLACKJACK";
-      if (rebirth >= 8) {
-        // unlock BOMB
-        document.getElementById("bomb-mg-button").innerText = "BOMB";
-        document.getElementById("bomb-mg-button").disabled = false;
-      }
-    }
-  }
-}
+import { StatsReducer } from "./StatsReducer.jsx";
 
 export function commaNumber(num_str) {
   let comma_str = num_str;
@@ -91,34 +52,39 @@ export function setSkin(skin) {
   }
 }
 
-function initializeValues(init_level, init_rebirth, init_score, init_cost) {
-  localStorage.setItem("level", init_level);
-  localStorage.setItem("rebirth", init_rebirth);
-  localStorage.setItem("score", init_score);
-  localStorage.setItem("cost", init_cost);
-}
+export const StatsContext = createContext();
+export const StatsDispatchContext = createContext();
 
-export const Context = createContext();
+const initialStats = {
+  score: roundTo(parseFloat(localStorage.getItem("score")) || 0, 2),
+  curGame: "hilo",
+};
 
 const App = () => {
-  const [curGame, setCurGame] = useState("mines");
+  const [stats, dispatch] = useReducer(StatsReducer, initialStats);
+  const [stackScreen, setStackScreen] = useState(false);
 
   useEffect(() => {
-    initializeValues(1, 0, 1000, 80);
-    setTimeout(updateValues, 50);
     setSkin(MidnightSkin);
   }, []);
 
+  useEffect(() => {
+    localStorage.setItem("score", stats.score);
+  }, [stats]);
+
   return (
-    <Context.Provider value={{ curGame, setCurGame }}>
-      <Header></Header>
-      <StatsDiv></StatsDiv>
-      <div id="game-board">
-        <Upgrades></Upgrades>
-        <Main></Main>
-        <Games></Games>
-      </div>
-    </Context.Provider>
+    <StatsContext.Provider value={stats}>
+      <StatsDispatchContext.Provider value={dispatch}>
+        <Header></Header>
+        {stackScreen ? <Stack setStackScreen={setStackScreen} /> : null}
+        <StatsDiv></StatsDiv>
+        <div id="game-board">
+          <Upgrades setStackScreen={setStackScreen}></Upgrades>
+          <Main></Main>
+          <Games></Games>
+        </div>
+      </StatsDispatchContext.Provider>
+    </StatsContext.Provider>
   );
 };
 

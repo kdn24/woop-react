@@ -1,0 +1,159 @@
+#blackjack-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#dealer-hand-div,
+#player-hand-div {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+.card {
+  width: 65px;
+  height: 100px;
+  margin: 0 8px;
+
+  perspective: 1000px;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  border-radius: 10px;
+  background-color: var(--button-bg);
+
+  align-content: center;
+  text-align: center;
+
+  box-shadow: 0 0 10px 0 var(--button-bg);
+
+  transition-property: background-color, box-shadow;
+  transition: 0.3s ease-in-out;
+}
+
+.front {
+  background-color: var(--disabled-button-bg);
+  box-shadow: 0 0 10px 0 var(--disabled-button-bg);
+  border-radius: 10px;
+  transform: rotateY(180deg);
+}
+
+#card-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.back {
+  background-color: var(--button-bg);
+}
+
+.back.win {
+  background-color: var(--win-bg);
+  box-shadow: 0 0 10px 0 var(--win-bg);
+}
+
+.back.lose {
+  background-color: var(--lose-bg);
+  box-shadow: 0 0 10px 0 var(--lose-bg);
+}
+
+.back.super-win {
+  background-color: var(--super-win-bg);
+  box-shadow: 0 0 30px 0 var(--super-win-bg);
+}
+
+.back.safe {
+  background-color: var(--safe-bg);
+  box-shadow: 0 0 10px 0 var(--safe-bg);
+}
+
+#hand-divider {
+  width: 210px;
+  margin: 20px 0 0 0;
+}
+
+#dealer-total-dispaly {
+  margin: 0;
+}
+
+#player-total-display {
+  margin: 20px 0;
+}
+
+/* BET DIV */
+
+#bet-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 30px 0 0 0;
+}
+
+.bet-multi {
+  width: 60px;
+  height: 60px;
+  font-size: 20px;
+}
+
+#bet-input {
+  width: 100px;
+  height: 55px;
+  font-size: 20px;
+}
+
+#bet-button {
+  width: 90px;
+  height: 60px;
+  font-size: 20px;
+}
+
+#error-message {
+  margin: 0 calc(50% - 50px);
+
+  text-align: center;
+}
+
+/* GAME DIV */
+
+#game-div-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#bet-display {
+  margin: 10px 0;
+}
+
+#hit-button,
+#stand-button,
+#keep-button {
+  width: 90px;
+  height: 60px;
+  font-size: 20px;
+  margin: 5px 5px 0;
+}

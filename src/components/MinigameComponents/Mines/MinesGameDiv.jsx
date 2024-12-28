@@ -1,20 +1,24 @@
 import { useContext } from "react";
 import { minesVarsContext, minesVarsDispatchContext } from "../Mines/Mines";
-import { updateValues } from "../../../App";
+import { StatsContext, StatsDispatchContext } from "../../../App";
 
 const MinesGameDiv = ({ resetGame }) => {
   const [vars, dispatch] = [
     useContext(minesVarsContext),
     useContext(minesVarsDispatchContext),
   ];
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
 
   function onKeepClicked() {
     let score = parseInt(localStorage.getItem("score") * 100) / 100;
 
     // add winnings to score
-    let new_score = score + vars.bet;
-    localStorage.setItem("score", new_score);
-    updateValues();
+    let newScore = score + vars.bet;
+
+    statsDispatch({ type: "setScore", new: newScore });
 
     resetGame();
 
@@ -24,7 +28,7 @@ const MinesGameDiv = ({ resetGame }) => {
 
   return (
     <div id="game-div">
-      <h1 id="bet-display">{vars.bet}</h1>
+      <h1 id="bet-display">{vars.bet.toFixed(2)}</h1>
       <button id="keep-button" onClick={onKeepClicked}>
         KEEP
       </button>

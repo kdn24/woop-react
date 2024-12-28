@@ -1,11 +1,15 @@
 import { useContext, useEffect, useState } from "react";
 import { minesVarsContext, minesVarsDispatchContext } from "./Mines";
-import { updateValues, roundTo } from "../../../App";
+import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 
 const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
   const [vars, dispatch] = [
     useContext(minesVarsContext),
     useContext(minesVarsDispatchContext),
+  ];
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
   ];
 
   const [initialBet, setInitialBet] = useState(() => {
@@ -18,20 +22,20 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
     return isNaN(storedCount) ? vars.mineCount : storedCount;
   });
 
-  const onDoubleClick = () => {
+  function onDoubleClick() {
     const score = parseFloat(localStorage.getItem("score")) || 0;
     const newValue = Math.min(initialBet * 2, score);
     setInitialBet(roundTo(newValue, 2));
-  };
+  }
 
-  const onHalfClick = () => {
+  function onHalfClick() {
     setInitialBet(roundTo(initialBet * 0.5 - 0.005, 2));
-  };
+  }
 
-  const onBetInputChange = (event) => {
+  function onBetInputChange(event) {
     const value = Math.max(0, parseFloat(event.target.value) || 0);
     setInitialBet(roundTo(value, 2));
-  };
+  }
 
   const onMineInputChange = (e) => {
     let value = parseInt(e.target.value);
@@ -42,13 +46,14 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
 
   const onBetClicked = () => {
     const bet = initialBet;
-    const score = parseFloat(localStorage.getItem("score")).toFixed(2) || 0;
+    let score = stats.score;
 
     if (bet > score) return; // Prevent overbetting
 
+    score = roundTo(score - bet, 2);
+
     dispatch({ type: "setBet", new: bet });
-    localStorage.setItem("score", roundTo(score - bet, 2));
-    updateValues();
+    statsDispatch({ type: "setScore", new: score });
 
     dispatch({ type: "setGameMode", new: true });
     dispatch({ type: "setMineCount", new: initialMineCount });

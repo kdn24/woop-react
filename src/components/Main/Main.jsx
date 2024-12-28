@@ -3,20 +3,25 @@ import Clicker from "../MinigameComponents/Clicker/Clicker";
 import Climb from "../MinigameComponents/Climb/Climb";
 import Mines from "../MinigameComponents/Mines/Mines";
 import Blackjack from "../MinigameComponents/Blackjack/Blackjack";
-import Bomb from "../MinigameComponents/Bomb/Bomb";
-import { Context } from "../../App";
+import Plinko from "../MinigameComponents/Plinko/Plinko";
+import Hilo from "../MinigameComponents/Hilo/Hilo";
+import { StatsContext, StatsDispatchContext } from "../../App";
 
 const Main = () => {
+  const [stats, dispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
   const name_to_html = {
     clicker: <Clicker />,
     climb: <Climb />,
     mines: <Mines />,
     blackjack: <Blackjack />,
-    bomb: <Bomb />,
+    plinko: <Plinko />,
+    hilo: <Hilo />,
   };
-  const { curGame, setCurGame } = useContext(Context);
 
-  return <div id="main-div">{name_to_html[curGame]}</div>;
+  return <div id="main-div">{name_to_html[stats.curGame]}</div>;
 };
 
 export default Main;

@@ -33,8 +33,8 @@ function climbGameReducer(vars, action) {
 
 const Climb = ({
   steps = 5,
-  stepToChance = [93, 83, 67, 45, 50],
-  stepToMultiplier = [1.25, 1.5, 2, 3, 10],
+  stepToChance = [88, 80, 60, 40, 50],
+  stepToMultiplier = [1.1, 1.25, 2, 3, 10],
 }) => {
   const [vars, dispatch] = useReducer(climbGameReducer, initialClimbVars);
   const [stepStatus, setStepStatus] = useState(Array(steps).fill(""));
@@ -53,8 +53,9 @@ const Climb = ({
         Math.round(vars.bet * stepToMultiplier[currentStep] * 100) / 100;
       dispatch({ type: "setBet", new: newBet });
 
-      if (vars.stepNum === steps) {
+      if (vars.stepNum == steps) {
         setStepStatus(updatedStatus.map(() => "super-win"));
+        dispatch({ type: "boomStepNum" });
       } else {
         dispatch({ type: "incStepNum" });
       }

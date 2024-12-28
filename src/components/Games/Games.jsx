@@ -1,29 +1,40 @@
 import { useContext } from "react";
 import "./Games.css";
-import { Context } from "../../App";
+import { StatsContext, StatsDispatchContext } from "../../App";
 
 const Games = () => {
-  const { curGame, setCurGame } = useContext(Context);
+  const [stats, dispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
 
   // All mingigame click handlers
   function onClickerMgClick() {
-    setCurGame("clicker");
+    dispatch({ type: "setCurGame", new: "clicker" });
   }
 
   function onClimbMgClick() {
-    setCurGame("climb");
+    dispatch({ type: "setCurGame", new: "climb" });
   }
 
   function onMinesMgClick() {
-    setCurGame("mines");
+    dispatch({ type: "setCurGame", new: "mines" });
   }
 
   function onBlackjackMgClick() {
-    setCurGame("blackjack");
+    dispatch({ type: "setCurGame", new: "blackjack" });
   }
 
   function onBombMgClick() {
-    setCurGame("bomb");
+    dispatch({ type: "setCurGame", new: "bomb" });
+  }
+
+  function onPlinkoMgClick() {
+    dispatch({ type: "setCurGame", new: "plinko" });
+  }
+
+  function onHiloMgClick() {
+    dispatch({ type: "setCurGame", new: "hilo" });
   }
 
   return (
@@ -40,8 +51,11 @@ const Games = () => {
       <button id="blackjack-mg-button" onClick={onBlackjackMgClick}>
         BLACKJACK
       </button>
-      <button id="bomb-mg-button" onClick={onBombMgClick}>
-        BOMB
+      <button id="plinko-mg-button" onClick={onPlinkoMgClick}>
+        PLINKO
+      </button>
+      <button id="hilo-mg-button" onClick={onHiloMgClick}>
+        HILO
       </button>
       <button id="secret"></button>
     </div>
