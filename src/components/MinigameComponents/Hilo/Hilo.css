@@ -4,7 +4,7 @@
   justify-content: center;
   flex-wrap: wrap;
 
-  margin: 10px;
+  margin: 10px 0;
 }
 
 #hilo-buttons-div {
@@ -20,4 +20,14 @@
   height: 100px;
 
   margin: 20px 10px 10px;
+}
+
+#hilo-buttons-div button img {
+  width: 30px;
+  height: 30px;
+}
+
+#hilo-buttons-div button h3 {
+  margin: 0;
+  font-size: 20px;
 }

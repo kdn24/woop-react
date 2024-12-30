@@ -15,7 +15,7 @@ const Clicker = () => {
   }
 
   return (
-    <div>
+    <div id="clicker-div">
       <button id="clicker-button" onClick={handleClick}>
         {`+${clickerPower}`}
       </button>

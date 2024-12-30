@@ -34,8 +34,9 @@ const Card = ({ idx, cardValues, holder, status, flipped }) => {
         <div className="front">
           <img
             id="card-img"
-            src="https://images.squarespace-cdn.com/content/v1/5b0dd7581aef1d319395b854/ee6cd251-4788-44cd-8852-9901875c6ca4/Untitled.jpg"
-            alt="grant"
+            src="/gameItemTextures/CardBack.png"
+            alt=""
+            width={"65"}
           />
         </div>
         <div className={`back ${holder} ${status} ${isFlipped}`}>

@@ -103,7 +103,7 @@ const Hilo = () => {
 
     let curValue = faceToValue[newCards[newCards.length - 1][0]];
     let prevValue = faceToValue[newCards[newCards.length - 2][0]];
-    if (curValue <= prevValue) {
+    if (curValue < prevValue) {
       loseGame();
       return;
     }
@@ -119,7 +119,7 @@ const Hilo = () => {
 
     let curValue = faceToValue[newCards[newCards.length - 1][0]];
     let prevValue = faceToValue[newCards[newCards.length - 2][0]];
-    if (curValue >= prevValue) {
+    if (curValue > prevValue) {
       loseGame();
       return;
     }
@@ -173,14 +173,16 @@ const Hilo = () => {
               onClick={onHigherClicked}
               disabled={(status == "lose" ? true : false) || !vars.gameMode}
             >
-              HIGHER
+              <img src="/gameItemTextures/HighIcon.png" alt="Higher" />
+              <h3>Higher</h3>
             </button>
             <button
               id="low-button"
               onClick={onLowerClicked}
               disabled={(status == "lose" ? true : false) || !vars.gameMode}
             >
-              LOWER
+              <h3>Lower</h3>
+              <img src="/gameItemTextures/LowIcon.png" alt="Lower" />
             </button>
           </div>
         </div>

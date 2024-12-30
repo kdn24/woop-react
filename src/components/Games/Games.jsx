@@ -40,24 +40,53 @@ const Games = () => {
   return (
     <div id="minigame-div">
       <button id="clicker-mg-button" onClick={onClickerMgClick}>
-        CLICKER
+        <img
+          src="/gameIcons/ClickerIcon.png"
+          alt="Clicker"
+          width={"100"}
+          height={"100"}
+        />
       </button>
       <button id="climb-mg-button" onClick={onClimbMgClick}>
-        CLIMB
+        <img
+          src="/gameIcons/ClimbIcon.png"
+          alt="Climb"
+          width={"100"}
+          height={"100"}
+        />
       </button>
       <button id="mines-mg-button" onClick={onMinesMgClick}>
-        MINES
+        <img
+          src="/gameIcons/MinesIcon.png"
+          alt="Mines"
+          width={"100"}
+          height={"100"}
+        />
       </button>
       <button id="blackjack-mg-button" onClick={onBlackjackMgClick}>
-        BLACKJACK
+        <img
+          src="/gameIcons/BlackjackIcon.png"
+          alt="Blackjack"
+          width={"100"}
+          height={"100"}
+        />
       </button>
       <button id="plinko-mg-button" onClick={onPlinkoMgClick}>
-        PLINKO
+        <img
+          src="/gameIcons/PlinkoIcon.png"
+          alt="Plinko"
+          width={"100"}
+          height={"100"}
+        />
       </button>
       <button id="hilo-mg-button" onClick={onHiloMgClick}>
-        HILO
+        <img
+          src="/gameIcons/HiloIcon.png"
+          alt="Hilo"
+          width={"100"}
+          height={"100"}
+        />
       </button>
-      <button id="secret"></button>
     </div>
   );
 };

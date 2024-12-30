@@ -75,7 +75,6 @@ const App = () => {
   return (
     <StatsContext.Provider value={stats}>
       <StatsDispatchContext.Provider value={dispatch}>
-        <Header></Header>
         {stackScreen ? <Stack setStackScreen={setStackScreen} /> : null}
         <StatsDiv></StatsDiv>
         <div id="game-board">

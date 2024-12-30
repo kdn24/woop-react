@@ -16,7 +16,7 @@ const ItemCard = ({ item, addItem }) => {
     score -= item.price;
     statsDispatch({ type: "setScore", new: score });
 
-    addItem(item);
+    addItem(item.id);
   }
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const ItemCard = ({ item, addItem }) => {
         className="item-img"
         src={`/itemImages/${item.id}.png`}
         width={itemWidth}
-        height={itemWidth * item.dimensions}
+        height={itemWidth * (item.height / item.width)}
         alt={item.name}
       />
       <button

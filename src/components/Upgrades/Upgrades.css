@@ -2,17 +2,27 @@
   width: 22%;
 }
 
-#power-upg,
-#rebirth-button {
-  width: 95%;
-  font-size: 3vw;
-  padding: 0;
+#stack-button {
+  width: 100%;
+  height: 100px;
+
+  font-size: 40px;
+
+  color: var(--win-bg);
 }
 
-#power-upg {
-  height: 50%;
-}
+@media (max-width: 700px) {
+  #upgrade-div {
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+  }
 
-#rebirth-button {
-  height: 30%;
+  #stack-button {
+    width: 35vw;
+    height: 50px;
+    margin: 0 0 20px;
+
+    font-size: 20px;
+  }
 }

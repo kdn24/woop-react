@@ -6,6 +6,8 @@ export function StatsReducer(stats, action) {
       return { ...stats, score: action.new };
     case "incScore":
       return { ...stats, score: roundTo(stats.score + action.increment, 2) };
+    case "decScore":
+      return { ...stats, score: roundTo(stats.score - action.decrement, 2) };
     case "setCurGame":
       return { ...stats, curGame: action.new };
   }

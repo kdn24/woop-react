@@ -1,19 +1,27 @@
 #minigame-div {
   width: 22%;
-  height: 60vh;
+  height: 80vh;
   overflow-y: scroll;
 }
 
 #minigame-div button {
-  width: 95%;
-  height: 14.25vh;
+  width: 130px;
+  height: 130px;
+  margin: 15px;
   padding: 0;
   font-size: 2.5vw;
 }
 
-#secret {
-  background-color: var(--main-bg);
-  border: none;
-  width: 3rem;
-  height: 3rem;
+@media (max-width: 700px) {
+  #minigame-div {
+    width: 100svw;
+    height: 40vh;
+    overflow-y: visible;
+  }
+
+  #minigame-div button {
+    width: calc(50svw - 30px);
+    height: calc(50svw - 30px);
+    font-size: 6vw;
+  }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState, useContext } from "react";
 import itemList from "./Items";
 import ItemCard from "./ItemCard";
-import { StatsContext, StatsDispatchContext } from "../../App";
+import { roundTo, StatsContext, StatsDispatchContext } from "../../App";
 import "./Stack.css";
 
 const itemWidth = 50;
@@ -14,54 +14,36 @@ const Stack = ({ setStackScreen }) => {
     useContext(StatsContext),
     useContext(StatsDispatchContext),
   ];
-  const [stackedItems, setStackedItems] = useState([]);
-  const [canvasHeight, setCanvasHeight] = useState(initialCanvasHeight);
-  const [curY, setCurY] = useState(canvasHeight - 40);
-
-  function drawGround(ctx) {
-    let groundY = canvasHeight - 40;
-    ctx.fillStyle = "green";
-    ctx.fillRect(0, groundY, canvasWidth, canvasHeight);
-  }
-
-  function addItem(item) {
-    // create new item
-    let newCurY = curY;
-    let imgHeight = itemWidth * item.dimensions;
-    newCurY -= imgHeight;
-    setStackedItems([
-      ...stackedItems,
-      { id: item.id, x: canvasWidth / 2 - itemWidth / 2, y: newCurY },
-    ]);
-    setCurY(newCurY);
-  }
-
-  function drawItems(ctx) {
-    for (let idx = 0; idx < stackedItems.length; idx++) {
-      let item = stackedItems[idx];
-      let img = document.getElementById(item.id);
-      ctx.drawImage(
-        img,
-        item.x,
-        item.y,
-        itemWidth,
-        itemWidth * itemList[item.id].dimensions
-      );
-    }
-  }
+  const [stackIds, setStackIds] = useState(() => {
+    const storedStack = localStorage.getItem("storedStack");
+    return storedStack != [""] && storedStack != null
+      ? storedStack.split(",")
+      : [];
+  });
+  const [totalHeight, setTotalHeight] = useState(0);
 
   function onExitClicked() {
     setStackScreen(false);
   }
 
+  function addItem(id) {
+    let item = itemList[id];
+    let newStack = [...stackIds, id];
+    setStackIds(newStack);
+  }
+
   useEffect(() => {
-    let canvas = document.getElementById("stack-canvas");
-    canvas.width = 700;
-    canvas.height = canvasHeight;
-    let ctx = canvas.getContext("2d");
-    drawGround(ctx);
-    drawItems(ctx);
-  }, [stackedItems]);
+    // compress save stack to local storage
+    localStorage.setItem("storedStack", stackIds.join(","));
+
+    // calculate total height of stack
+    let total = 0;
+    stackIds.forEach((id) => {
+      total += itemList[id].height / 2;
+    });
+    total = Math.round(total / 12);
+    setTotalHeight(total);
+  }, [stackIds]);
 
   return (
     <>
@@ -70,18 +52,9 @@ const Stack = ({ setStackScreen }) => {
         <button id="exit-button" onClick={onExitClicked}>
           Exit
         </button>
-        <div hidden={true}>
-          {stackedItems.map((item, idx) => (
-            <img
-              key={idx}
-              id={item.id}
-              src={`/itemImages/${item.id}.png`}
-              alt={itemList[item.id].name}
-            />
-          ))}
-        </div>
         <div id="stack-stats-div">
           <h1>{stats.score.toFixed(2)}</h1>
+          <h2>{`${totalHeight}ft`}</h2>
         </div>
         <div id="stack-board">
           <div id="store-div">
@@ -89,10 +62,23 @@ const Stack = ({ setStackScreen }) => {
               <ItemCard key={item} item={itemList[item]} addItem={addItem} />
             ))}
           </div>
-          <div id="stack-canvas-div">
-            <div>
-              <canvas id="stack-canvas"></canvas>
+          <div id="stack-display-div">
+            <div id="stack-items-div">
+              {stackIds.map((id, idx) => {
+                let item = itemList[id];
+                return (
+                  <img
+                    key={idx}
+                    id={id}
+                    src={`/itemImages/${id}.png`}
+                    alt={item.name}
+                    width={isNaN(item.width) ? 5 : item.width.toString()}
+                    height={isNaN(item.height) ? 5 : item.height.toString()}
+                  />
+                );
+              })}
             </div>
+            <div id="ground-div"></div>
           </div>
         </div>
       </div>

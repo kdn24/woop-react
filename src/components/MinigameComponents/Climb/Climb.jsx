@@ -33,7 +33,7 @@ function climbGameReducer(vars, action) {
 
 const Climb = ({
   steps = 5,
-  stepToChance = [88, 80, 60, 40, 50],
+  stepToChance = [92, 85, 75, 40, 60],
   stepToMultiplier = [1.1, 1.25, 2, 3, 10],
 }) => {
   const [vars, dispatch] = useReducer(climbGameReducer, initialClimbVars);

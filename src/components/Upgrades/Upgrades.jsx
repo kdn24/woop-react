@@ -8,7 +8,7 @@ const Upgrades = ({ setStackScreen }) => {
 
   return (
     <div id="upgrade-div">
-      <button id="power-upg" onClick={onStackClicked}>
+      <button id="stack-button" onClick={onStackClicked}>
         STACK
       </button>
     </div>
