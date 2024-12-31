@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 const Card = ({ idx, cardValues, holder, status, flipped }) => {
-  const [value, setValue] = useState(cardValues[0]);
+  const [value, setValue] = useState(cardValues ? cardValues[0] : []);
   const [isFlipped, setIsFlipped] = useState(idx <= 1 ? flipped : "flipped");
 
   // Make all T's 10's

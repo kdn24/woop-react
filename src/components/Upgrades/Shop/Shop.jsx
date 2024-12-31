@@ -19,18 +19,22 @@ const Shop = ({ setScreen }) => {
 
   function onMinesUpgrade() {
     statsDispatch({ type: "unlockGame", new: "mines" });
+    statsDispatch({ type: "decScore", decrement: 20 });
   }
 
   function onBlackjackUpgrade() {
     statsDispatch({ type: "unlockGame", new: "blackjack" });
+    statsDispatch({ type: "decScore", decrement: 1000 });
   }
 
   function onPlinkoUpgrade() {
     statsDispatch({ type: "unlockGame", new: "plinko" });
+    statsDispatch({ type: "decScore", decrement: 500 });
   }
 
   function onHiloUpgrade() {
     statsDispatch({ type: "unlockGame", new: "hilo" });
+    statsDispatch({ type: "decScore", decrement: 50 });
   }
 
   return (

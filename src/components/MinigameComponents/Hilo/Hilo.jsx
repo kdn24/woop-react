@@ -168,7 +168,7 @@ const Hilo = () => {
                 cardValues={card}
                 holder="dealer"
                 status={status}
-                flipped={card[0] == "" ? "flipped" : ""}
+                flipped={card ? (card[0] == "" ? "flipped" : "") : ""}
               />
             ))}
           </div>

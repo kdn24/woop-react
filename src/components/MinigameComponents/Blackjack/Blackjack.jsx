@@ -229,7 +229,7 @@ const Blackjack = () => {
     setPlayerStatus("win");
     setDealerStatus("lose");
 
-    dispatch({ type: "winBet" });
+    dispatch({ type: "setBet", new: vars.bet * winMultiplier });
 
     setGameOver(true);
   }
@@ -238,7 +238,7 @@ const Blackjack = () => {
     setPlayerStatus("super-win");
     setDealerStatus("lose");
 
-    dispatch({ type: "superWinBet" });
+    dispatch({ type: "setBet", new: vars.bet * superWinMultiplier });
 
     setGameOver(true);
   }
