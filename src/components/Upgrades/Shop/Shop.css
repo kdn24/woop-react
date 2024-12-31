@@ -1,0 +1,122 @@
+#shop-overlay {
+  width: 100vw;
+  height: auto;
+  top: 0;
+  bottom: 0;
+
+  background-color: rgb(117, 117, 117);
+  opacity: 60%;
+
+  position: absolute;
+}
+
+#shop-window {
+  width: 80%;
+  height: 80%;
+  left: calc(20% / 2);
+  top: calc(20% / 2);
+
+  background-color: var(--main-bg);
+
+  position: absolute;
+  z-index: 1;
+}
+
+#shop-exit-button {
+  width: 80px;
+  height: 30px;
+  left: 8px;
+  top: 8px;
+}
+
+#shop-money-label {
+  margin: 0;
+  font-size: 40px;
+
+  color: var(--score-text);
+
+  text-align: center;
+}
+
+#shop-cards-div {
+  width: 100%;
+  height: calc(100% - 80px);
+
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#shop-card-div {
+  height: 40%;
+  width: 30%;
+  margin: 0 5px;
+
+  background-color: var(--disabled-button-bg);
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+#thing-name-label {
+  margin: 0;
+}
+#thing-price-label {
+  margin: 0;
+  color: var(--score-text);
+}
+#thing-description {
+  text-align: center;
+}
+#thing-buy-button {
+  width: 80px;
+  height: 30px;
+}
+
+@media (max-width: 700px) {
+  #shop-overlay {
+    height: auto;
+    top: 0;
+    bottom: 0;
+  }
+
+  #shop-window {
+    width: 80%;
+    height: 80vh;
+    left: calc(20% / 2);
+    top: calc(20vh / 2);
+  }
+
+  #shop-cards-div {
+    width: 100%;
+    height: calc(80%);
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-y: scroll;
+  }
+
+  #shop-card-div {
+    width: 80%;
+    min-height: 200px;
+    margin: 5px 0;
+  }
+
+  #thing-name-label {
+    margin: 0;
+    font-size: 20px;
+  }
+  #thing-price-label {
+    font-size: 15px;
+  }
+  #thing-description {
+    font-size: 12px;
+    margin: 0 5px;
+  }
+  #thing-buy-button {
+    width: 80px;
+    height: 30px;
+  }
+}

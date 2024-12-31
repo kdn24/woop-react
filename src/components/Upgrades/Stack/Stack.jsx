@@ -1,7 +1,7 @@
 import { useEffect, useState, useContext } from "react";
 import itemList from "./Items";
 import ItemCard from "./ItemCard";
-import { roundTo, StatsContext, StatsDispatchContext } from "../../App";
+import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 import "./Stack.css";
 
 const itemWidth = 50;
@@ -9,7 +9,7 @@ const initialCanvasHeight = 543;
 const canvasWidth = 700;
 const groundHeight = 40;
 
-const Stack = ({ setStackScreen }) => {
+const Stack = ({ setScreen }) => {
   const [stats, statsDispatch] = [
     useContext(StatsContext),
     useContext(StatsDispatchContext),
@@ -23,7 +23,7 @@ const Stack = ({ setStackScreen }) => {
   const [totalHeight, setTotalHeight] = useState(0);
 
   function onExitClicked() {
-    setStackScreen(false);
+    setScreen("");
   }
 
   function addItem(id) {
@@ -58,6 +58,7 @@ const Stack = ({ setStackScreen }) => {
         </div>
         <div id="stack-board">
           <div id="store-div">
+            <h3 id="store-label">Shop refreshes every day</h3>
             {Object.keys(itemList).map((item) => (
               <ItemCard key={item} item={itemList[item]} addItem={addItem} />
             ))}

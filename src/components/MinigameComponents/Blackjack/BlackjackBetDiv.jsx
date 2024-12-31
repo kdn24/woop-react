@@ -27,7 +27,7 @@ const BlackjackBetDiv = ({ startGame }) => {
   }
 
   function onHalfClick() {
-    setInitialBet(roundTo(initialBet * 0.5 - 0.005, 2));
+    setInitialBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
   }
 
   function onBetInputChange(event) {

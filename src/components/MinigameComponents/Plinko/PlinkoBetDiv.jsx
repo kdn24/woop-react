@@ -25,13 +25,13 @@ const PlinkoBetDiv = ({ spawnBall }) => {
     let newBet = roundTo(bet * 2, 2);
 
     if (newBet > score) {
-      newBet = score;
+      newBet = roundTo(score, 2);
     }
     setBet(newBet);
   }
 
   function handleHalfClick() {
-    setBet((prevBet) => roundTo(prevBet * 0.5, 2));
+    setBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
   }
 
   function handleBetChange(e) {
@@ -79,7 +79,7 @@ const PlinkoBetDiv = ({ spawnBall }) => {
         <input
           type="number"
           id="bet-input"
-          value={bet}
+          value={bet.toFixed(2)}
           onChange={handleBetChange}
           step={0.01}
           min={0}

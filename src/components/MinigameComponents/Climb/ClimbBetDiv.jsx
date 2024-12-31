@@ -32,7 +32,7 @@ const ClimbBetDiv = () => {
   };
 
   const handleHalfClick = () => {
-    setBet((prevBet) => roundTo(prevBet * 0.5, 2));
+    setBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
   };
 
   const handleBetChange = (e) => {

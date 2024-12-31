@@ -1,4 +1,5 @@
-import { createContext, useReducer, useState } from "react";
+import { createContext, useReducer, useState, useContext } from "react";
+import { StatsContext, StatsDispatchContext } from "../../../App";
 import "./Climb.css";
 import ClimbBetDiv from "./ClimbBetDiv";
 import ClimbGameDiv from "./ClimbGameDiv";
@@ -31,13 +32,16 @@ function climbGameReducer(vars, action) {
   }
 }
 
-const Climb = ({
-  steps = 5,
-  stepToChance = [92, 85, 75, 40, 60],
-  stepToMultiplier = [1.1, 1.25, 2, 3, 10],
-}) => {
+const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 10] }) => {
   const [vars, dispatch] = useReducer(climbGameReducer, initialClimbVars);
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
   const [stepStatus, setStepStatus] = useState(Array(steps).fill(""));
+  const stepToChance = stats.easyMode
+    ? [95, 85, 70, 65, 70]
+    : [91, 81, 55, 40, 50];
 
   const handleStepClick = () => {
     const randNum = Math.random() * 100;

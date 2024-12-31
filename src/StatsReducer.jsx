@@ -10,5 +10,12 @@ export function StatsReducer(stats, action) {
       return { ...stats, score: roundTo(stats.score - action.decrement, 2) };
     case "setCurGame":
       return { ...stats, curGame: action.new };
+    case "setEasyMode":
+      return { ...stats, easyMode: action.new };
+    case "unlockGame":
+      return {
+        ...stats,
+        unlockedGames: [...stats.unlockedGames, action.new],
+      };
   }
 }

@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { StatsContext, StatsDispatchContext } from "../../App";
+import { StatsContext, StatsDispatchContext } from "../../../App";
 
 const itemWidth = 50;
 

@@ -10,7 +10,7 @@ const Stats = () => {
   ];
 
   useEffect(() => {
-    dispatch({ type: "setScore", new: 1000 });
+    dispatch({ type: "setScore", new: 100000000000 });
   }, []);
 
   return (

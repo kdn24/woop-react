@@ -55,7 +55,12 @@ const Games = () => {
           height={"100"}
         />
       </button>
-      <button id="mines-mg-button" onClick={onMinesMgClick}>
+      <button
+        id="mines-mg-button"
+        onClick={onMinesMgClick}
+        disabled={!stats.unlockedGames.includes("mines")}
+        style={{ opacity: stats.unlockedGames.includes("mines") ? 1 : 0.5 }}
+      >
         <img
           src="/gameIcons/MinesIcon.png"
           alt="Mines"
@@ -63,28 +68,45 @@ const Games = () => {
           height={"100"}
         />
       </button>
-      <button id="blackjack-mg-button" onClick={onBlackjackMgClick}>
+      <button
+        id="blackjack-mg-button"
+        onClick={onBlackjackMgClick}
+        disabled={!stats.unlockedGames.includes("blackjack")}
+      >
         <img
           src="/gameIcons/BlackjackIcon.png"
           alt="Blackjack"
           width={"100"}
           height={"100"}
+          style={{
+            opacity: stats.unlockedGames.includes("blackjack") ? 1 : 0.5,
+          }}
         />
       </button>
-      <button id="plinko-mg-button" onClick={onPlinkoMgClick}>
+      <button
+        id="plinko-mg-button"
+        onClick={onPlinkoMgClick}
+        disabled={!stats.unlockedGames.includes("plinko")}
+      >
         <img
           src="/gameIcons/PlinkoIcon.png"
           alt="Plinko"
           width={"100"}
           height={"100"}
+          style={{ opacity: stats.unlockedGames.includes("plinko") ? 1 : 0.5 }}
         />
       </button>
-      <button id="hilo-mg-button" onClick={onHiloMgClick}>
+      <button
+        id="hilo-mg-button"
+        onClick={onHiloMgClick}
+        disabled={!stats.unlockedGames.includes("hilo")}
+      >
         <img
           src="/gameIcons/HiloIcon.png"
           alt="Hilo"
           width={"100"}
           height={"100"}
+          style={{ opacity: stats.unlockedGames.includes("hilo") ? 1 : 0.5 }}
         />
       </button>
     </div>

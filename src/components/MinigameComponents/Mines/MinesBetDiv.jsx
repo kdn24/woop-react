@@ -23,13 +23,12 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
   });
 
   function onDoubleClick() {
-    const score = parseFloat(localStorage.getItem("score")) || 0;
-    const newValue = Math.min(initialBet * 2, score);
+    const newValue = Math.min(initialBet * 2, stats.score);
     setInitialBet(roundTo(newValue, 2));
   }
 
   function onHalfClick() {
-    setInitialBet(roundTo(initialBet * 0.5 - 0.005, 2));
+    setInitialBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
   }
 
   function onBetInputChange(event) {

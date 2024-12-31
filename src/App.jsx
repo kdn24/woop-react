@@ -4,10 +4,13 @@ import StatsDiv from "./components/Stats/Stats.jsx";
 import Upgrades from "./components/Upgrades/Upgrades.jsx";
 import Main from "./components/Main/Main.jsx";
 import Games from "./components/Games/Games.jsx";
-import Stack from "./components/Upgrades/Stack.jsx";
+import Stack from "./components/Upgrades/Stack/Stack.jsx";
+import Shop from "./components/Upgrades/Shop/Shop.jsx";
 import { BasicSkin } from "./assets/BasicSkin.jsx";
 import { MidnightSkin } from "./assets/MidnightSkin.jsx";
 import { StatsReducer } from "./StatsReducer.jsx";
+
+const easyModeThreshold = 2500;
 
 export function commaNumber(num_str) {
   let comma_str = num_str;
@@ -57,28 +60,43 @@ export const StatsDispatchContext = createContext();
 
 const initialStats = {
   score: roundTo(parseFloat(localStorage.getItem("score")) || 0, 2),
-  curGame: "hilo",
+  curGame: "clicker",
+  easyMode: true,
+  unlockedGames: localStorage.getItem("unlockedGames")
+    ? localStorage.getItem("unlockedGames").split(",")
+    : ["clicker", "climb"],
 };
 
 const App = () => {
   const [stats, dispatch] = useReducer(StatsReducer, initialStats);
-  const [stackScreen, setStackScreen] = useState(false);
+  const [screen, setScreen] = useState("");
 
   useEffect(() => {
     setSkin(MidnightSkin);
   }, []);
 
   useEffect(() => {
+    localStorage.setItem("unlockedGames", stats.unlockedGames);
+  }, [stats.unlockedGames]);
+
+  useEffect(() => {
     localStorage.setItem("score", stats.score);
-  }, [stats]);
+
+    if (stats.score > easyModeThreshold) {
+      dispatch({ type: "setEasyMode", new: false });
+    } else {
+      dispatch({ type: "setEasyMode", new: true });
+    }
+  }, [stats.score]);
 
   return (
     <StatsContext.Provider value={stats}>
       <StatsDispatchContext.Provider value={dispatch}>
-        {stackScreen ? <Stack setStackScreen={setStackScreen} /> : null}
+        {screen == "stack" ? <Stack setScreen={setScreen} /> : null}
+        {screen == "shop" ? <Shop setScreen={setScreen} /> : null}
         <StatsDiv></StatsDiv>
         <div id="game-board">
-          <Upgrades setStackScreen={setStackScreen}></Upgrades>
+          <Upgrades setScreen={setScreen}></Upgrades>
           <Main></Main>
           <Games></Games>
         </div>

@@ -1,15 +1,22 @@
 import React from "react";
 import "./Upgrades.css";
 
-const Upgrades = ({ setStackScreen }) => {
+const Upgrades = ({ setScreen }) => {
   function onStackClicked() {
-    setStackScreen(true);
+    setScreen("stack");
+  }
+
+  function onShopClicked() {
+    setScreen("shop");
   }
 
   return (
     <div id="upgrade-div">
       <button id="stack-button" onClick={onStackClicked}>
         STACK
+      </button>
+      <button id="shop-button" onClick={onShopClicked}>
+        SHOP
       </button>
     </div>
   );

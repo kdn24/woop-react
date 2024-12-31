@@ -89,9 +89,15 @@
   overflow-y: scroll;
 }
 
+#store-label {
+  width: 100%;
+  text-align: center;
+}
+
 .item-card {
   width: 13vw;
   height: 17vw;
+  min-height: fit-content;
   margin: 10px auto;
 
   background-color: var(--disabled-button-bg);
@@ -122,14 +128,21 @@
 }
 
 @media (max-width: 700px) {
+  #stack-window {
+    width: 80%;
+    height: 80vh;
+    left: calc(20% / 2);
+    top: calc(20vh / 2);
+  }
+
   #stack-board {
     display: flex;
     flex-direction: column;
   }
 
   #exit-button {
-    width: 40px;
-    height: 15px;
+    width: 50px;
+    height: 30px;
     left: 4px;
     top: 4px;
   }
@@ -142,6 +155,10 @@
   #stack-display-div {
     width: 100%;
     height: 65%;
+  }
+
+  #store-label {
+    display: none;
   }
 
   #store-div {

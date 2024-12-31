@@ -15,7 +15,7 @@
 @media (max-width: 700px) {
   #minigame-div {
     width: 100svw;
-    height: 40vh;
+    height: 100%;
     overflow-y: visible;
   }
 

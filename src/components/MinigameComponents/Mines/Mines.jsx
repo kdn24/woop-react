@@ -1,10 +1,42 @@
-import { createContext, useReducer, useEffect, useState } from "react";
+import {
+  createContext,
+  useReducer,
+  useEffect,
+  useState,
+  useContext,
+} from "react";
+import { StatsContext, StatsDispatchContext } from "../../../App";
 import MinesBetDiv from "./MinesBetDiv";
 import MinesGameDiv from "./MinesGameDiv";
 import "./Mines.css";
 import { roundTo } from "../../../App";
 
-const baseMineMulti = 1.095;
+const minesToMulti = {
+  1: 1.042,
+  2: 1.09,
+  3: 1.14,
+  4: 1.2,
+  5: 1.25,
+  6: 1.32,
+  7: 1.39,
+  8: 1.48,
+  9: 1.57,
+  10: 1.67,
+  11: 1.79,
+  12: 1.93,
+  13: 2.09,
+  14: 2.28,
+  15: 2.5,
+  16: 2.78,
+  17: 3.13,
+  18: 3.58,
+  19: 4.17,
+  20: 5.01,
+  21: 6.3,
+  22: 8.4,
+  23: 12.5,
+  24: 25,
+};
 
 export const minesVarsContext = createContext();
 export const minesVarsDispatchContext = createContext();
@@ -20,39 +52,69 @@ function minesReducer(vars, action) {
   }
 }
 
-const Mines = ({
-  minesToMulti = {
-    1: 1.13,
-    2: 1.27,
-    3: 1.43,
-    4: 1.61,
-    5: 1.81,
-    6: 2.03,
-    7: 2.29,
-    8: 2.58,
-    9: 2.9,
-    10: 3.7,
-    11: 3.68,
-    12: 4.14,
-    13: 4.66,
-    14: 5.24,
-    15: 5.9,
-    16: 6.65,
-    17: 7.48,
-    18: 8.42,
-    19: 9.48,
-    20: 10.67,
-    21: 12.01,
-    22: 13.52,
-    23: 15,
-    24: 20,
-  },
-}) => {
+const Mines = () => {
   const [vars, dispatch] = useReducer(minesReducer, initialMinesVars);
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
   const [mineList, setMineList] = useState();
   const [clickedTiles, setClickedTiles] = useState([]);
   const [tileStatus, setTileStatus] = useState(Array(25).fill(""));
   const [gameOver, setGameOver] = useState(false);
+  const minesToMulti = stats.easyMode
+    ? {
+        1: 1.08,
+        2: 1.14,
+        3: 1.19,
+        4: 1.25,
+        5: 1.33,
+        6: 1.4,
+        7: 1.44,
+        8: 1.53,
+        9: 1.62,
+        10: 1.72,
+        11: 1.84,
+        12: 1.98,
+        13: 2.24,
+        14: 2.43,
+        15: 2.65,
+        16: 2.9,
+        17: 3.2,
+        18: 3.63,
+        19: 4.23,
+        20: 5.2,
+        21: 6.5,
+        22: 8.7,
+        23: 14,
+        24: 28,
+      }
+    : {
+        1: 1.042,
+        2: 1.09,
+        3: 1.14,
+        4: 1.2,
+        5: 1.25,
+        6: 1.32,
+        7: 1.39,
+        8: 1.48,
+        9: 1.57,
+        10: 1.67,
+        11: 1.79,
+        12: 1.93,
+        13: 2.09,
+        14: 2.28,
+        15: 2.5,
+        16: 2.78,
+        17: 3.13,
+        18: 3.58,
+        19: 4.17,
+        20: 5.01,
+        21: 6.3,
+        22: 8.4,
+        23: 12.5,
+        24: 25,
+      };
 
   // create array of increasing numbers for the number of mines
   let mineNumbers = Array.from(Array(25).keys());
@@ -60,10 +122,10 @@ const Mines = ({
   function placeMines() {
     let mine_tiles = [];
     for (let i = 0; i < vars.mineCount; i++) {
-      let rand_tile_num = Math.ceil(Math.random() * 25);
+      let rand_tile_num = Math.floor(Math.random() * 25);
       // keep cycling if already chosen
       while (mine_tiles.includes(`tile-${rand_tile_num}`)) {
-        rand_tile_num = Math.ceil(Math.random() * 25);
+        rand_tile_num = Math.floor(Math.random() * 25);
       }
       mine_tiles.push(`tile-${rand_tile_num}`);
     }
@@ -134,7 +196,7 @@ const Mines = ({
                   <button
                     key={tile}
                     className={`tile ${tileStatus[tile + row * 5]}`}
-                    id={`tile-${tile + (row - 1) * 5}`}
+                    id={`tile-${tile + row * 5}`}
                     disabled={
                       !vars.gameMode ||
                       gameOver ||

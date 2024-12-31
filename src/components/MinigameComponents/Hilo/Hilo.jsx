@@ -1,10 +1,10 @@
-import { createContext, useReducer, useState } from "react";
+import { createContext, useReducer, useState, useContext } from "react";
+import { StatsContext, StatsDispatchContext } from "../../../App";
 import HiloBetDiv from "./HiloBetDiv";
 import HiloGameDiv from "./HiloGameDiv";
 import Card from "../Blackjack/Card";
 import "./Hilo.css";
 
-const multiplier = 1.25;
 const numToSuit = {
   0: "c",
   1: "d",
@@ -85,8 +85,13 @@ function hiloGameReducer(vars, action) {
 
 const Hilo = () => {
   const [vars, dispatch] = useReducer(hiloGameReducer, initialHiloVars);
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
   const [deck, setDeck] = useState(ShuffledDeck());
   const [status, setStatus] = useState("neutral");
+  const multiplier = stats.easyMode ? 1.5 : 1.3;
 
   function startGame() {
     dealFirstCard();

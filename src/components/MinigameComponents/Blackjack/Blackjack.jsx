@@ -1,11 +1,16 @@
-import { useState, createContext, useReducer, useEffect } from "react";
+import {
+  useState,
+  createContext,
+  useReducer,
+  useEffect,
+  useContext,
+} from "react";
+import { StatsContext, StatsDispatchContext } from "../../../App";
 import "./Blackjack.css";
 import BlackjackBetDiv from "./BlackjackBetDiv";
 import BlackjackGameDiv from "./BlackjackGameDiv";
 import Card from "./Card";
 
-const winMultiplier = 3;
-const superWinMultiplier = 4;
 const initialBlackjackVars = {
   bet: 10,
   gameMode: false,
@@ -93,6 +98,10 @@ const Blackjack = () => {
     blackjackGameReducer,
     initialBlackjackVars
   );
+  const [stats, statsDispatch] = [
+    useContext(StatsContext),
+    useContext(StatsDispatchContext),
+  ];
   const [playerCards, setPlayerCards] = useState([
     ["", ""],
     ["", ""],
@@ -103,6 +112,11 @@ const Blackjack = () => {
   const [playerAceCount, setPlayerAceCount] = useState(0);
   const [dealerAceCount, setDealerAceCount] = useState(0);
   const [gameOver, setGameOver] = useState(false);
+
+  const [winMultiplier, setWinMultiplier] = useState(stats.easyMode ? 3 : 2);
+  const [superWinMultiplier, setSuperWinMultiplier] = useState(
+    stats.easyMode ? 5 : 4
+  );
   const numToSuit = {
     0: "c",
     1: "d",
