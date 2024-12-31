@@ -45,10 +45,6 @@ const Stack = ({ setScreen }) => {
     setTotalHeight(total);
   }, [stackIds]);
 
-  useEffect(() => {
-    setStackIds([]);
-  }, []);
-
   return (
     <>
       <div id="stack-overlay"></div>

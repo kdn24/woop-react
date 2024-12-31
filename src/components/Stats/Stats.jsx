@@ -9,10 +9,6 @@ const Stats = () => {
     useContext(StatsDispatchContext),
   ];
 
-  useEffect(() => {
-    dispatch({ type: "setScore", new: 0 });
-  }, []);
-
   return (
     <>
       <div id="stats-div">
