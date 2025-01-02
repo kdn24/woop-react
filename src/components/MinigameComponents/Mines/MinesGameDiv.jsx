@@ -28,7 +28,14 @@ const MinesGameDiv = ({ resetGame }) => {
 
   return (
     <div id="game-div">
-      <h1 id="bet-display">{vars.bet.toFixed(2)}</h1>
+      <h1
+        id="bet-display"
+        style={{
+          color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
+        }}
+      >
+        {vars.bet}
+      </h1>
       <button id="keep-button" onClick={onKeepClicked}>
         KEEP
       </button>

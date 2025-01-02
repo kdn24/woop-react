@@ -37,6 +37,15 @@ const minesToMulti = {
   23: 12.5,
   24: 25,
 };
+const allInBonus = 1.3;
+
+// declare reducer variables
+const initialMinesVars = {
+  mineCount: 5,
+  bet: 10,
+  gameMode: false,
+  allIn: false,
+};
 
 export const minesVarsContext = createContext();
 export const minesVarsDispatchContext = createContext();
@@ -49,6 +58,8 @@ function minesReducer(vars, action) {
       return { ...vars, gameMode: action.new };
     case "setMineCount":
       return { ...vars, mineCount: action.new };
+    case "setAllIn":
+      return { ...vars, allIn: action.new };
   }
 }
 
@@ -64,28 +75,28 @@ const Mines = () => {
   const [gameOver, setGameOver] = useState(false);
   const minesToMulti = stats.easyMode
     ? {
-        1: 1.08,
-        2: 1.14,
-        3: 1.19,
-        4: 1.25,
-        5: 1.33,
+        1: 1.1,
+        2: 1.15,
+        3: 1.2,
+        4: 1.4,
+        5: 1.5,
         6: 1.4,
-        7: 1.44,
-        8: 1.53,
-        9: 1.62,
-        10: 1.72,
-        11: 1.84,
-        12: 1.98,
-        13: 2.24,
-        14: 2.43,
-        15: 2.65,
-        16: 2.9,
-        17: 3.2,
-        18: 3.63,
-        19: 4.23,
-        20: 5.2,
-        21: 6.5,
-        22: 8.7,
+        7: 1.5,
+        8: 1.7,
+        9: 1.9,
+        10: 2,
+        11: 2.2,
+        12: 2.4,
+        13: 2.6,
+        14: 2.9,
+        15: 3.2,
+        16: 3.6,
+        17: 3.9,
+        18: 4.4,
+        19: 5.2,
+        20: 5.8,
+        21: 7.2,
+        22: 9.6,
         23: 14,
         24: 28,
       }
@@ -153,6 +164,7 @@ const Mines = () => {
 
       let newBet = vars.bet;
       newBet *= minesToMulti[vars.mineCount];
+      if (vars.allIn) newBet *= allInBonus;
       newBet = roundTo(newBet, 2);
       dispatch({ type: "setBet", new: newBet });
     }
@@ -220,13 +232,6 @@ const Mines = () => {
       </minesVarsContext.Provider>
     </>
   );
-};
-
-// declare reducer variables
-const initialMinesVars = {
-  mineCount: 5,
-  bet: 10,
-  gameMode: false,
 };
 
 export default Mines;

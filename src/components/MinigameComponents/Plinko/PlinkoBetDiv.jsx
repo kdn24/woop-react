@@ -20,7 +20,7 @@ const PlinkoBetDiv = ({ spawnBall }) => {
 
   const [error, setError] = useState("");
 
-  function handleDoubleClick() {
+  function onDoubleClick() {
     const score = stats.score;
     let newBet = roundTo(bet * 2, 2);
 
@@ -30,11 +30,15 @@ const PlinkoBetDiv = ({ spawnBall }) => {
     setBet(newBet);
   }
 
-  function handleHalfClick() {
+  function onHalfClick() {
     setBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
   }
 
-  function handleBetChange(e) {
+  function onMaxClick() {
+    setBet(stats.score);
+  }
+
+  function onBetChange(e) {
     const value = parseFloat(e.target.value).toFixed(2);
     if (value < 0) {
       setBet(0);
@@ -43,7 +47,7 @@ const PlinkoBetDiv = ({ spawnBall }) => {
     }
   }
 
-  function handleBetClick() {
+  function onBetClick() {
     let score = stats.score;
     if (bet > score) {
       setError("No Overbetting!");
@@ -69,22 +73,25 @@ const PlinkoBetDiv = ({ spawnBall }) => {
     <>
       <div id="bet-div">
         <div>
-          <button className="bet-multi" onClick={handleDoubleClick}>
+          <button className="bet-multi" onClick={onDoubleClick}>
             2x
           </button>
-          <button className="bet-multi" onClick={handleHalfClick}>
+          <button className="bet-multi" onClick={onHalfClick}>
             0.5x
+          </button>
+          <button className="bet-multi" onClick={onMaxClick}>
+            MAX
           </button>
         </div>
         <input
           type="number"
           id="bet-input"
           value={bet.toFixed(2)}
-          onChange={handleBetChange}
+          onChange={onBetChange}
           step={0.01}
           min={0}
         />
-        <button id="bet-button" onClick={handleBetClick}>
+        <button id="bet-button" onClick={onBetClick}>
           BET
         </button>
       </div>

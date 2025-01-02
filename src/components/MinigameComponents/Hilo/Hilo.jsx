@@ -1,5 +1,5 @@
 import { createContext, useReducer, useState, useContext } from "react";
-import { StatsContext, StatsDispatchContext } from "../../../App";
+import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 import HiloBetDiv from "./HiloBetDiv";
 import HiloGameDiv from "./HiloGameDiv";
 import Card from "../Blackjack/Card";
@@ -65,6 +65,7 @@ const initialHiloVars = {
   gameMode: false,
   bet: 10,
   cards: [["", ""]],
+  allIn: false,
 };
 
 export const hiloVarsContext = createContext();
@@ -78,6 +79,8 @@ function hiloGameReducer(vars, action) {
       return { ...vars, gameMode: action.new };
     case "setCards":
       return { ...vars, cards: action.new };
+    case "setAllIn":
+      return { ...vars, allIn: action.new };
     default:
       throw new Error(`Unknown action type: ${action.type}`);
   }
@@ -91,7 +94,8 @@ const Hilo = () => {
   ];
   const [deck, setDeck] = useState(ShuffledDeck());
   const [status, setStatus] = useState("neutral");
-  const multiplier = stats.easyMode ? 1.5 : 1.3;
+  const multiplier = stats.easyMode ? 1.6 : 1.3;
+  const allInBonus = 1.3;
 
   function startGame() {
     dealFirstCard();
@@ -99,6 +103,7 @@ const Hilo = () => {
 
   function resetGame() {
     setStatus("neutral");
+    setDeck(ShuffledDeck);
     dispatch({ type: "setCards", new: [["", ""]] });
   }
 
@@ -115,6 +120,8 @@ const Hilo = () => {
 
     let newBet = vars.bet;
     newBet *= multiplier;
+    if (vars.allIn) newBet *= allInBonus;
+    newBet = roundTo(newBet, 2);
     dispatch({ type: "setBet", new: newBet });
   }
 
@@ -131,6 +138,8 @@ const Hilo = () => {
 
     let newBet = vars.bet;
     newBet *= multiplier;
+    if (vars.allIn) newBet *= allInBonus;
+    newBet = roundTo(newBet, 2);
     dispatch({ type: "setBet", new: newBet });
   }
 

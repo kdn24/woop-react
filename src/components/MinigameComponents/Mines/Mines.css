@@ -99,3 +99,9 @@
 #keep-button {
   margin: 0;
 }
+
+@media (max-width: 700px) {
+  #mine-input {
+    width: 35px;
+  }
+}

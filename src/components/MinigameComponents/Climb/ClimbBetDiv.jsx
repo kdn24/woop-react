@@ -12,16 +12,14 @@ const ClimbBetDiv = () => {
     useContext(StatsContext),
     useContext(StatsDispatchContext),
   ];
-
   const [bet, setBet] = useState(() => {
     // Initialize from localStorage or fallback to 50
     const storedBet = parseFloat(localStorage.getItem("initialBet"));
     return storedBet || 50;
   });
-
   const [error, setError] = useState("");
 
-  const handleDoubleClick = () => {
+  function onDoubleClick() {
     const score = stats.score;
     let newBet = roundTo(bet * 2, 2);
 
@@ -29,25 +27,29 @@ const ClimbBetDiv = () => {
       newBet = score;
     }
     setBet(newBet);
-  };
+  }
 
-  const handleHalfClick = () => {
+  function onHalfClick() {
     setBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
-  };
+  }
 
-  const handleBetChange = (e) => {
-    const value = parseFloat(e.target.value).toFixed(2);
-    if (value < 0) {
-      setBet(0);
-    } else {
-      setBet(roundTo(value, 2));
-    }
-  };
+  function onMaxClick() {
+    setBet(stats.score.toFixed(2));
+  }
 
-  const handleBetClick = () => {
+  function onBetChange(e) {
+    setBet(() => {
+      if (e.target.value.toString() == "") {
+        return "";
+      }
+      return roundTo(parseFloat(e.target.value), 2);
+    });
+  }
+
+  function onBetClick() {
     let score = stats.score;
     if (bet > score) {
-      setError("No Overbetting!");
+      setError("No Overbetting");
       return;
     }
     setError("");
@@ -60,10 +62,12 @@ const ClimbBetDiv = () => {
 
     // Set to game mode
     dispatch({ type: "setGameMode", new: true });
-  };
+  }
 
-  // Sync `bet` with localStorage whenever it changes
+  // set all in; store bet in localstorage
   useEffect(() => {
+    let newAllIn = bet == stats.score.toFixed(2);
+    dispatch({ type: "setAllIn", new: newAllIn });
     localStorage.setItem("initialBet", bet);
   }, [bet]);
 
@@ -71,22 +75,28 @@ const ClimbBetDiv = () => {
     <>
       <div id="bet-div">
         <div>
-          <button className="bet-multi" onClick={handleDoubleClick}>
+          <button className="bet-multi" onClick={onDoubleClick}>
             2x
           </button>
-          <button className="bet-multi" onClick={handleHalfClick}>
+          <button className="bet-multi" onClick={onHalfClick}>
             0.5x
+          </button>
+          <button className="bet-multi" onClick={onMaxClick}>
+            MAX
           </button>
         </div>
         <input
           type="number"
           id="bet-input"
           value={bet}
-          onChange={handleBetChange}
+          onChange={onBetChange}
           step={0.01}
           min={0}
+          style={{
+            color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
+          }}
         />
-        <button id="bet-button" onClick={handleBetClick}>
+        <button id="bet-button" onClick={onBetClick}>
           BET
         </button>
       </div>

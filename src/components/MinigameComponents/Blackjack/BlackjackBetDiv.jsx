@@ -14,11 +14,11 @@ const BlackjackBetDiv = ({ startGame }) => {
     useContext(StatsContext),
     useContext(StatsDispatchContext),
   ];
-
   const [initialBet, setInitialBet] = useState(() => {
     const storedBet = parseFloat(localStorage.getItem("initialBet"));
     return isNaN(storedBet) ? 50 : roundTo(storedBet, 2);
   });
+  const [error, setError] = useState("");
 
   function onDoubleClick() {
     const score = parseFloat(localStorage.getItem("score")) || 0;
@@ -30,9 +30,17 @@ const BlackjackBetDiv = ({ startGame }) => {
     setInitialBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
   }
 
+  function onMaxClick() {
+    setInitialBet(stats.score);
+  }
+
   function onBetInputChange(event) {
-    const value = Math.max(0, parseFloat(event.target.value) || 0);
-    setInitialBet(roundTo(value, 2));
+    setInitialBet(() => {
+      if (event.target.value == null) {
+        return "";
+      }
+      return roundTo(parseFloat(event.target.value), 2);
+    });
   }
 
   // updates bet, gameMode, and starts the game
@@ -42,7 +50,15 @@ const BlackjackBetDiv = ({ startGame }) => {
     const bet = initialBet;
     const score = stats.score;
 
-    if (bet > score) return; // Prevent overbetting
+    if (bet == null) {
+      setError("Fill all boxes");
+      return;
+    }
+
+    if (bet > score) {
+      setError("No Overbetting");
+      return;
+    } // Prevent overbetting
 
     let newScore = roundTo(score - bet, 2);
 
@@ -54,6 +70,11 @@ const BlackjackBetDiv = ({ startGame }) => {
 
   // set localstorage initial bet on change
   useEffect(() => {
+    if (initialBet == stats.score.toFixed(2)) {
+      dispatch({ type: "setAllIn", new: true });
+    } else {
+      dispatch({ type: "setAllIn", new: false });
+    }
     localStorage.setItem("initialBet", initialBet);
   }, [initialBet]);
 
@@ -67,17 +88,24 @@ const BlackjackBetDiv = ({ startGame }) => {
           <button className="bet-multi" onClick={onHalfClick}>
             0.5x
           </button>
+          <button className="bet-multi" onClick={onMaxClick}>
+            MAX
+          </button>
         </div>
         <input
           type="number"
           id="bet-input"
           onChange={onBetInputChange}
-          value={initialBet.toFixed(2)}
+          value={initialBet}
+          style={{
+            color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
+          }}
         />
         <button id="bet-button" onClick={onBetClicked}>
           BET
         </button>
       </div>
+      {error && <div id="error-message">{error}</div>}
     </>
   );
 };

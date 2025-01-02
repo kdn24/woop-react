@@ -1,5 +1,5 @@
 import { createContext, useReducer, useState, useContext } from "react";
-import { StatsContext, StatsDispatchContext } from "../../../App";
+import { StatsContext, StatsDispatchContext, roundTo } from "../../../App";
 import "./Climb.css";
 import ClimbBetDiv from "./ClimbBetDiv";
 import ClimbGameDiv from "./ClimbGameDiv";
@@ -8,6 +8,7 @@ const initialClimbVars = {
   gameMode: false,
   bet: 10,
   stepNum: 1,
+  allIn: false,
 };
 
 export const climbVarsContext = createContext();
@@ -27,12 +28,14 @@ function climbGameReducer(vars, action) {
       return { ...vars, stepNum: 6 };
     case "setGameMode":
       return { ...vars, gameMode: action.new };
+    case "setAllIn":
+      return { ...vars, allIn: action.new };
     default:
       throw new Error(`Unknown action type: ${action.type}`);
   }
 }
 
-const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 10] }) => {
+const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 5] }) => {
   const [vars, dispatch] = useReducer(climbGameReducer, initialClimbVars);
   const [stats, statsDispatch] = [
     useContext(StatsContext),
@@ -40,8 +43,9 @@ const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 10] }) => {
   ];
   const [stepStatus, setStepStatus] = useState(Array(steps).fill(""));
   const stepToChance = stats.easyMode
-    ? [95, 85, 70, 65, 70]
-    : [91, 81, 55, 40, 50];
+    ? [95, 85, 75, 65, 70]
+    : [92, 80, 53, 40, 35];
+  const allInBonus = 1.5;
 
   const handleStepClick = () => {
     const randNum = Math.random() * 100;
@@ -53,8 +57,9 @@ const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 10] }) => {
       updatedStatus[currentStep] = "win";
       setStepStatus(updatedStatus);
 
-      const newBet =
+      let newBet =
         Math.round(vars.bet * stepToMultiplier[currentStep] * 100) / 100;
+      if (vars.allIn) newBet *= allInBonus;
       dispatch({ type: "setBet", new: newBet });
 
       if (vars.stepNum == steps) {

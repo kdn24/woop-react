@@ -1,9 +1,9 @@
 #stats-div {
   width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  overflow-wrap: break-word;
   justify-content: center;
+
+  overflow-x: scroll;
 }
 
 #score-display {

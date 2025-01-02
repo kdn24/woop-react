@@ -25,6 +25,7 @@ const initialBlackjackVars = {
   ],
   dealerTotal: 0,
   playerTotal: 0,
+  allIn: false,
 };
 
 export const blackjackVarsContext = createContext();
@@ -50,6 +51,8 @@ function blackjackGameReducer(vars, action) {
       return { ...vars, playerTotal: action.new };
     case "setDealerTotal":
       return { ...vars, dealerTotal: action.new };
+    case "setAllIn":
+      return { ...vars, allIn: action.new };
     default:
       throw new Error(`Unknown action type: ${action.type}`);
   }
@@ -117,6 +120,7 @@ const Blackjack = () => {
   const [superWinMultiplier, setSuperWinMultiplier] = useState(
     stats.easyMode ? 5 : 4
   );
+  const allInBonus = 1.5;
   const numToSuit = {
     0: "c",
     1: "d",
@@ -229,6 +233,8 @@ const Blackjack = () => {
     setPlayerStatus("win");
     setDealerStatus("lose");
 
+    let newBet = vars.bet * winMultiplier;
+    if (vars.allIn) newBet *= allInBonus;
     dispatch({ type: "setBet", new: vars.bet * winMultiplier });
 
     setGameOver(true);
@@ -238,7 +244,9 @@ const Blackjack = () => {
     setPlayerStatus("super-win");
     setDealerStatus("lose");
 
-    dispatch({ type: "setBet", new: vars.bet * superWinMultiplier });
+    let newBet = vars.bet * superWinMultiplier;
+    if (vars.allIn) newBet *= allInBonus;
+    dispatch({ type: "setBet", new: newBet });
 
     setGameOver(true);
   }

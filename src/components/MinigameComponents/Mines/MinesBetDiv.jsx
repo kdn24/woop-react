@@ -22,6 +22,8 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
     return isNaN(storedCount) ? vars.mineCount : storedCount;
   });
 
+  const [error, setError] = useState("");
+
   function onDoubleClick() {
     const newValue = Math.min(initialBet * 2, stats.score);
     setInitialBet(roundTo(newValue, 2));
@@ -31,15 +33,24 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
     setInitialBet((prevBet) => Math.floor(prevBet * 0.5 * 100) / 100);
   }
 
-  function onBetInputChange(event) {
-    const value = Math.max(0, parseFloat(event.target.value) || 0);
-    setInitialBet(roundTo(value, 2));
+  function onMaxClick() {
+    setInitialBet(stats.score.toFixed(2));
+  }
+
+  function onBetInputChange(e) {
+    setInitialBet(() => {
+      if (e.target.value.toString() == "") {
+        return "";
+      }
+      return roundTo(parseFloat(e.target.value), 2);
+    });
   }
 
   const onMineInputChange = (e) => {
+    if (isNaN(e.target.value)) return;
     let value = parseInt(e.target.value);
-    value = isNaN(value) ? 1 : value;
     value = Math.min(24, value);
+    value = Math.max(1, value);
     setInitialMineCount(value);
   };
 
@@ -47,7 +58,15 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
     const bet = initialBet;
     let score = stats.score;
 
-    if (bet > score) return; // Prevent overbetting
+    if (initialMineCount == null || bet == null) {
+      setError("Fill all boxes");
+      return;
+    }
+
+    if (bet > score) {
+      setError("No Overbetting");
+      return;
+    } // Prevent overbetting
 
     score = roundTo(score - bet, 2);
 
@@ -61,6 +80,16 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
   };
 
   useEffect(() => {
+    if (initialBet == stats.score.toFixed(2)) {
+      dispatch({ type: "setAllIn", new: true });
+    } else {
+      dispatch({ type: "setAllIn", new: false });
+    }
+
+    if (initialBet == "") {
+      localStorage.setItem("initialBet", "");
+      return;
+    }
     localStorage.setItem("initialBet", initialBet);
   }, [initialBet]);
 
@@ -70,31 +99,40 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
   }, [initialMineCount]);
 
   return (
-    <div id="bet-div">
-      <button className="bet-multi" onClick={onDoubleClick}>
-        2x
-      </button>
-      <button className="bet-multi" onClick={onHalfClick}>
-        0.5x
-      </button>
-      <input
-        type="number"
-        id="bet-input"
-        onChange={onBetInputChange}
-        value={initialBet}
-      />
-      <input
-        type="number"
-        id="mine-input"
-        onChange={onMineInputChange}
-        value={initialMineCount}
-        min={1}
-        max={maxMines}
-      />
-      <button id="bet-button" onClick={onBetClicked}>
-        BET
-      </button>
-    </div>
+    <>
+      <div id="bet-div">
+        <button className="bet-multi" onClick={onDoubleClick}>
+          2x
+        </button>
+        <button className="bet-multi" onClick={onHalfClick}>
+          0.5x
+        </button>
+        <button className="bet-multi" onClick={onMaxClick}>
+          MAX
+        </button>
+        <input
+          type="number"
+          id="bet-input"
+          onChange={onBetInputChange}
+          value={initialBet}
+          style={{
+            color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
+          }}
+        />
+        <input
+          type="number"
+          id="mine-input"
+          onChange={onMineInputChange}
+          value={initialMineCount}
+          min={1}
+          max={maxMines}
+        />
+        <button id="bet-button" onClick={onBetClicked}>
+          BET
+        </button>
+      </div>
+      {error && <div id="error-message">{error}</div>}
+    </>
   );
 };
 

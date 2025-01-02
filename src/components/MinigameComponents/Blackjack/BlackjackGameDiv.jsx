@@ -63,7 +63,6 @@ const BlackjackGameDiv = ({
 
   function dealerPlay() {
     let total = dealerTotal;
-    console.log(dealerTotal);
 
     while (total < 17) {
       let newDeck = vars.deck;
@@ -89,21 +88,18 @@ const BlackjackGameDiv = ({
       dispatch({ type: "setDealerHand", new: newDealerHand });
       dispatch({ type: "setDealerTotal", new: total });
     }
-    if (total > 21) {
-      winGame();
-      setGameOver(true);
-    } else {
-      determineWinner();
-    }
+    determineWinner();
   }
 
   function determineWinner() {
     let playerTotal = reducedAces(sumOfCards(vars.playerHand), playerAceCount);
     let DealerTotal = reducedAces(sumOfCards(vars.dealerHand), dealerAceCount);
 
+    console.log(playerTotal);
+
     if (playerTotal == 21) {
       superWinGame();
-    } else if (playerTotal > 21) {
+    } else if (playerTotal > 21 || dealerTotal > 21) {
       loseGame();
     } else if (playerTotal == DealerTotal) {
       tieGame();
@@ -125,7 +121,14 @@ const BlackjackGameDiv = ({
 
   return (
     <div id="game-div">
-      <h1 id="bet-display">{vars.bet.toFixed(2)}</h1>
+      <h1
+        id="bet-display"
+        style={{
+          color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
+        }}
+      >
+        {vars.bet}
+      </h1>
       <div id="game-div-buttons">
         <button id="hit-button" onClick={onHitClicked} hidden={gameOver}>
           HIT

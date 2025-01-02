@@ -157,3 +157,13 @@
   font-size: 20px;
   margin: 5px 5px 0;
 }
+
+@media (max-width: 700px) {
+  .bet-multi {
+    width: 12vw;
+    height: 12vw;
+    max-width: 50px;
+    max-height: 50px;
+    font-size: 14px;
+  }
+}
