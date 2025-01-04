@@ -94,7 +94,7 @@ const Hilo = () => {
   ];
   const [deck, setDeck] = useState(ShuffledDeck());
   const [status, setStatus] = useState("neutral");
-  const multiplier = stats.easyMode ? 1.6 : 1.3;
+  const multiplier = stats.easyMode ? 1.7 : 1.5;
   const allInBonus = 1.3;
 
   function startGame() {

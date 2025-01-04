@@ -12,9 +12,7 @@ const Stats = () => {
   return (
     <>
       <div id="stats-div">
-        <h3 id="score-display">{`$${commaNumber(
-          stats.score.toFixed(2).toString()
-        )}`}</h3>
+        <h3 id="score-display">{`$${commaNumber(stats.score.toFixed(2))}`}</h3>
       </div>
     </>
   );

@@ -17,15 +17,15 @@ const timeBetweenFrames = 25;
 const xSpacing = 30;
 const ySpacing = 34;
 const slotToMulti = {
-  1: 20,
-  2: 5,
-  3: 1.3,
-  4: 0.7,
-  5: 0.5,
-  6: 0.7,
-  7: 1.3,
-  8: 5,
-  9: 20,
+  1: 50,
+  2: 10,
+  3: 2,
+  4: 0.3,
+  5: 0,
+  6: 0.3,
+  7: 2,
+  8: 10,
+  9: 50,
 };
 
 export const plinkoVarsContext = createContext();

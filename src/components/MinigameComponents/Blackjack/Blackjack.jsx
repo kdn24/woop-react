@@ -116,11 +116,11 @@ const Blackjack = () => {
   const [dealerAceCount, setDealerAceCount] = useState(0);
   const [gameOver, setGameOver] = useState(false);
 
-  const [winMultiplier, setWinMultiplier] = useState(stats.easyMode ? 3 : 2);
+  const [winMultiplier, setWinMultiplier] = useState(stats.easyMode ? 5 : 4);
   const [superWinMultiplier, setSuperWinMultiplier] = useState(
-    stats.easyMode ? 5 : 4
+    stats.easyMode ? 8 : 6
   );
-  const allInBonus = 1.5;
+  const allInBonus = 9;
   const numToSuit = {
     0: "c",
     1: "d",
@@ -235,7 +235,7 @@ const Blackjack = () => {
 
     let newBet = vars.bet * winMultiplier;
     if (vars.allIn) newBet *= allInBonus;
-    dispatch({ type: "setBet", new: vars.bet * winMultiplier });
+    dispatch({ type: "setBet", new: newBet });
 
     setGameOver(true);
   }

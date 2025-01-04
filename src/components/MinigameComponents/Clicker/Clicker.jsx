@@ -3,7 +3,6 @@ import "./Clicker.css";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 
 const Clicker = () => {
-  const [clickerPower, setClickerPower] = useState(0.01);
   const [stats, statsDispatch] = [
     useContext(StatsContext),
     useContext(StatsDispatchContext),
@@ -25,14 +24,14 @@ const Clicker = () => {
       );
     }, 600);
 
-    statsDispatch({ type: "incScore", increment: clickerPower });
+    statsDispatch({ type: "incScore", increment: stats.clickerPower });
   };
 
   return (
     <div id="clicker-game-div">
       <div id="clicker-div">
         <button id="clicker-button" onClick={handleClick}>
-          {`+${clickerPower}`}
+          {`+${stats.clickerPower}`}
         </button>
         {shockwaves.map((shockwave) => (
           <div key={shockwave.id} className="shockwave"></div>

@@ -65,6 +65,7 @@ const initialStats = {
   unlockedGames: localStorage.getItem("unlockedGames")
     ? localStorage.getItem("unlockedGames").split(",")
     : ["clicker", "climb"],
+  clickerPower: 0.01,
 };
 
 const App = () => {
@@ -80,6 +81,8 @@ const App = () => {
   }, [stats.unlockedGames]);
 
   useEffect(() => {
+    let newScore = roundTo(stats.score, 2);
+    dispatch({ type: "setScore", new: newScore });
     localStorage.setItem("score", stats.score);
 
     if (stats.score > easyModeThreshold) {

@@ -17,5 +17,7 @@ export function StatsReducer(stats, action) {
         ...stats,
         unlockedGames: [...stats.unlockedGames, action.new],
       };
+    case "setClickerPower":
+      return { ...stats, clickerPower: action.new };
   }
 }

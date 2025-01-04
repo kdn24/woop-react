@@ -39,6 +39,9 @@ const BlackjackBetDiv = ({ startGame }) => {
       if (event.target.value == null) {
         return "";
       }
+      if (event.target.value < 0) {
+        return 0;
+      }
       return roundTo(parseFloat(event.target.value), 2);
     });
   }
@@ -70,7 +73,7 @@ const BlackjackBetDiv = ({ startGame }) => {
 
   // set localstorage initial bet on change
   useEffect(() => {
-    if (initialBet == stats.score.toFixed(2)) {
+    if (initialBet == stats.score) {
       dispatch({ type: "setAllIn", new: true });
     } else {
       dispatch({ type: "setAllIn", new: false });

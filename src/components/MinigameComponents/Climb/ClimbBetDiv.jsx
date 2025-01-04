@@ -55,6 +55,7 @@ const ClimbBetDiv = () => {
     setError("");
 
     score = roundTo(score - bet, 2);
+    console.log(bet);
 
     // Update bet and score
     dispatch({ type: "setBet", new: bet });
@@ -66,7 +67,7 @@ const ClimbBetDiv = () => {
 
   // set all in; store bet in localstorage
   useEffect(() => {
-    let newAllIn = bet == stats.score.toFixed(2);
+    let newAllIn = bet == stats.score;
     dispatch({ type: "setAllIn", new: newAllIn });
     localStorage.setItem("initialBet", bet);
   }, [bet]);

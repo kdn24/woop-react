@@ -34,7 +34,7 @@ const MinesGameDiv = ({ resetGame }) => {
           color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
         }}
       >
-        {vars.bet}
+        {vars.bet.toFixed(2)}
       </h1>
       <button id="keep-button" onClick={onKeepClicked}>
         KEEP

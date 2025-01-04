@@ -35,7 +35,7 @@ function climbGameReducer(vars, action) {
   }
 }
 
-const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 5] }) => {
+const Climb = ({ steps = 5 }) => {
   const [vars, dispatch] = useReducer(climbGameReducer, initialClimbVars);
   const [stats, statsDispatch] = [
     useContext(StatsContext),
@@ -45,7 +45,8 @@ const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 5] }) => {
   const stepToChance = stats.easyMode
     ? [95, 85, 75, 65, 70]
     : [92, 80, 53, 40, 35];
-  const allInBonus = 1.5;
+  const stepToMultiplier = [1.1, 1.25, 2, 3, 5];
+  const allInBonus = 1.8;
 
   const handleStepClick = () => {
     const randNum = Math.random() * 100;
@@ -57,9 +58,8 @@ const Climb = ({ steps = 5, stepToMultiplier = [1.1, 1.25, 2, 3, 5] }) => {
       updatedStatus[currentStep] = "win";
       setStepStatus(updatedStatus);
 
-      let newBet =
-        Math.round(vars.bet * stepToMultiplier[currentStep] * 100) / 100;
-      if (vars.allIn) newBet *= allInBonus;
+      let newBet = roundTo(vars.bet * stepToMultiplier[currentStep], 2);
+      if (vars.allIn) newBet = roundTo(newBet * allInBonus, 2);
       dispatch({ type: "setBet", new: newBet });
 
       if (vars.stepNum == steps) {

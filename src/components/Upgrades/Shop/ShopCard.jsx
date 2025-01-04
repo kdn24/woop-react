@@ -1,14 +1,14 @@
 import { useContext } from "react";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 
-const ShopCard = ({ name, price, description, onBuy }) => {
+const ShopCard = ({ name, price, description, onBuy, disabled }) => {
   const [stats, statsDispatch] = [
     useContext(StatsContext),
     useContext(StatsDispatchContext),
   ];
 
   return (
-    <div id="shop-card-div">
+    <div id="shop-card-div" style={disabled ? { opacity: 0.3 } : {}}>
       <h2 id="thing-name-label">{name}</h2>
       <h3 id="thing-price-label">{`$${price}`}</h3>
       <p id="thing-description">{description}</p>

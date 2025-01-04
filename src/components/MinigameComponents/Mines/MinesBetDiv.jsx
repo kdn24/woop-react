@@ -34,7 +34,7 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
   }
 
   function onMaxClick() {
-    setInitialBet(stats.score.toFixed(2));
+    setInitialBet(stats.score);
   }
 
   function onBetInputChange(e) {
@@ -80,7 +80,7 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
   };
 
   useEffect(() => {
-    if (initialBet == stats.score.toFixed(2)) {
+    if (initialBet == stats.score) {
       dispatch({ type: "setAllIn", new: true });
     } else {
       dispatch({ type: "setAllIn", new: false });
