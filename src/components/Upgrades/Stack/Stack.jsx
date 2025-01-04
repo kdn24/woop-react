@@ -1,7 +1,12 @@
 import { useEffect, useState, useContext } from "react";
 import itemList from "./Items";
 import ItemCard from "./ItemCard";
-import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
+import {
+  commaNumber,
+  roundTo,
+  StatsContext,
+  StatsDispatchContext,
+} from "../../../App";
 import "./Stack.css";
 
 const itemWidth = 50;
@@ -53,7 +58,7 @@ const Stack = ({ setScreen }) => {
           Exit
         </button>
         <div id="stack-stats-div">
-          <h1>{stats.score.toFixed(2)}</h1>
+          <h1>{`$${commaNumber(stats.score.toFixed(2))}`}</h1>
           <h2>{`${totalHeight}ft`}</h2>
         </div>
         <div id="stack-board">

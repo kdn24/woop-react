@@ -11,11 +11,11 @@ const HiloBetDiv = ({ startGame }) => {
     useContext(StatsContext),
     useContext(StatsDispatchContext),
   ];
-
   const [initialBet, setInitialBet] = useState(() => {
     const storedBet = parseFloat(localStorage.getItem("initialBet"));
     return isNaN(storedBet) ? 50 : roundTo(storedBet, 2);
   });
+  const [error, setError] = useState("");
 
   function onDoubleClick() {
     const score = parseFloat(localStorage.getItem("score")) || 0;
@@ -45,7 +45,20 @@ const HiloBetDiv = ({ startGame }) => {
     const bet = initialBet;
     const score = stats.score;
 
-    if (bet > score) return; // Prevent overbetting
+    if (bet > score) {
+      setError("No Overbetting");
+      return;
+    } // Prevent overbetting
+
+    if (bet.toString().includes("-")) {
+      setError("No negative bets");
+      return;
+    }
+
+    if (bet == "") {
+      setError("Fill all boxes");
+      return;
+    }
 
     startGame();
 
@@ -94,6 +107,7 @@ const HiloBetDiv = ({ startGame }) => {
           BET
         </button>
       </div>
+      {error && <div id="error-message">{error}</div>}
     </>
   );
 };

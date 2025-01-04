@@ -53,7 +53,7 @@ const BlackjackBetDiv = ({ startGame }) => {
     const bet = initialBet;
     const score = stats.score;
 
-    if (bet == null) {
+    if (bet == "" || isNaN(bet)) {
       setError("Fill all boxes");
       return;
     }
@@ -62,6 +62,11 @@ const BlackjackBetDiv = ({ startGame }) => {
       setError("No Overbetting");
       return;
     } // Prevent overbetting
+
+    if (bet.toString().includes("-")) {
+      setError("No negative bets");
+      return;
+    }
 
     let newScore = roundTo(score - bet, 2);
 

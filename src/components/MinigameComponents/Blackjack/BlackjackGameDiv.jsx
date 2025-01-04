@@ -69,6 +69,7 @@ const BlackjackGameDiv = ({
 
   function dealerPlay() {
     let total = dealerTotal;
+    let newAceCount = dealerAceCount;
 
     while (total < 17) {
       let newDeck = vars.deck;
@@ -78,7 +79,6 @@ const BlackjackGameDiv = ({
       newCard = newCard.split("-");
       newDealerHand.push(newCard);
 
-      let newAceCount = dealerAceCount;
       total = sumOfCards(newDealerHand);
 
       // check if new card is ace
@@ -88,7 +88,6 @@ const BlackjackGameDiv = ({
 
       total = reducedAces(total, newAceCount);
 
-      setDealerAceCount(newAceCount);
       setDealerTotal(total);
       dispatch({ type: "setDeck", new: newDeck });
       dispatch({ type: "setDealerHand", new: newDealerHand });

@@ -58,7 +58,15 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
     const bet = initialBet;
     let score = stats.score;
 
-    if (initialMineCount == null || bet == null) {
+    console.log(initialMineCount);
+
+    if (
+      initialMineCount == null ||
+      bet == null ||
+      initialMineCount == "" ||
+      bet == "" ||
+      isNaN(initialMineCount)
+    ) {
       setError("Fill all boxes");
       return;
     }

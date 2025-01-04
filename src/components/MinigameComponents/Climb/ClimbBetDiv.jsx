@@ -52,6 +52,17 @@ const ClimbBetDiv = () => {
       setError("No Overbetting");
       return;
     }
+
+    if (bet.toString().includes("-")) {
+      setError("No negative bets");
+      return;
+    }
+
+    if (bet == "") {
+      setError("Fill all boxes");
+      return;
+    }
+
     setError("");
 
     score = roundTo(score - bet, 2);

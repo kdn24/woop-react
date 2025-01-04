@@ -1,0 +1,17 @@
+#score-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  overflow-x: scroll;
+}
+
+#score-display {
+  width: 100vw;
+
+  font-size: 4rem;
+  text-align: center;
+
+  margin: 40px 0 10px;
+  color: var(--score-text);
+}

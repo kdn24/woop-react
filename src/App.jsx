@@ -1,6 +1,6 @@
 import { useState, createContext, useEffect, useReducer } from "react";
 import Header from "./components/Header/Header.jsx";
-import StatsDiv from "./components/Stats/Stats.jsx";
+import Score from "./components/Score/Score.jsx";
 import Upgrades from "./components/Upgrades/Upgrades.jsx";
 import Main from "./components/Main/Main.jsx";
 import Games from "./components/Games/Games.jsx";
@@ -65,7 +65,10 @@ const initialStats = {
   unlockedGames: localStorage.getItem("unlockedGames")
     ? localStorage.getItem("unlockedGames").split(",")
     : ["clicker", "climb"],
-  clickerPower: 0.01,
+  clickerPower:
+    localStorage.getItem("clickerPower") != null
+      ? parseFloat(localStorage.getItem("clickerPower"))
+      : 0.01,
 };
 
 const App = () => {
@@ -92,12 +95,16 @@ const App = () => {
     }
   }, [stats.score]);
 
+  useEffect(() => {
+    localStorage.setItem("clickerPower", stats.clickerPower);
+  }, [stats.clickerPower]);
+
   return (
     <StatsContext.Provider value={stats}>
       <StatsDispatchContext.Provider value={dispatch}>
         {screen == "stack" ? <Stack setScreen={setScreen} /> : null}
         {screen == "shop" ? <Shop setScreen={setScreen} /> : null}
-        <StatsDiv></StatsDiv>
+        <Score></Score>
         <div id="game-board">
           <Upgrades setScreen={setScreen}></Upgrades>
           <Main></Main>

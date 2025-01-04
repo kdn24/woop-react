@@ -26,8 +26,6 @@
   height: 30px;
   left: 8px;
   top: 8px;
-
-  position: absolute;
 }
 
 #stack-stats-div {
@@ -74,7 +72,8 @@
 
 #ground-div {
   width: 100%;
-  height: 40px;
+  min-height: 40px;
+  bottom: 0;
 
   background-color: rgb(3, 142, 21);
 }

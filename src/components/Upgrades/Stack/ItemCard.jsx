@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { StatsContext, StatsDispatchContext } from "../../../App";
+import { commaNumber, StatsContext, StatsDispatchContext } from "../../../App";
 
 const itemWidth = 50;
 
@@ -28,9 +28,11 @@ const ItemCard = ({ item, addItem }) => {
   }, [stats]);
 
   return (
-    <div className="item-card">
+    <div className="item-card" style={buttonStatus ? { opacity: 0.2 } : {}}>
       <h2 className="item-name-label">{item.name}</h2>
-      <h3 className="item-price-label">{`$${item.price}`}</h3>
+      <h3 className="item-price-label">{`$${commaNumber(
+        item.price.toString()
+      )}`}</h3>
       <img
         className="item-img"
         src={`/itemImages/${item.id}.png`}

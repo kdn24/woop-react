@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { StatsContext, StatsDispatchContext } from "../../../App";
+import { commaNumber, StatsContext, StatsDispatchContext } from "../../../App";
 import ShopCard from "./ShopCard";
 import "./Shop.css";
 
@@ -68,7 +68,9 @@ const Shop = ({ setScreen }) => {
         <button id="shop-exit-button" onClick={onExitClicked}>
           Exit
         </button>
-        <h2 id="shop-money-label">{`$${stats.score.toFixed(2)}`}</h2>
+        <h2 id="shop-money-label">{`$${commaNumber(
+          stats.score.toFixed(2)
+        )}`}</h2>
         <div id="shop-cards-div">
           <ShopCard
             name={"Increase Clicker Power"}
@@ -80,7 +82,7 @@ const Shop = ({ setScreen }) => {
             name={"Double Clicker Power"}
             price={clickerDoublePowerPrice}
             description={"Double clicker power"}
-            onBuy={onIncreaseClickerPower}
+            onBuy={onDoubleClickerPower}
           />
           <ShopCard
             name="Mines"
