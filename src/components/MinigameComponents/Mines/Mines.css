@@ -27,7 +27,7 @@
   z-index: -1;
 
   border-radius: 50%;
-  transition: transform 0.5s ease-in-out;
+  transition: all 0.5s ease-in-out;
   transform: scale(0);
   background-color: none;
 }
@@ -50,6 +50,12 @@
 
 .tile.danger:disabled {
   background-color: var(--danger-bg);
+}
+
+.tile.super-win:disabled::before {
+  transition-duration: 0.3s ease-in-out;
+  transform: scale(1.1);
+  background-color: var(--super-win-bg);
 }
 
 /* Bet div */

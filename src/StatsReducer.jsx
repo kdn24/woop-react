@@ -19,5 +19,11 @@ export function StatsReducer(stats, action) {
       };
     case "setClickerPower":
       return { ...stats, clickerPower: action.new };
+    case "setXp":
+      return { ...stats, xp: action.new };
+    case "incXp":
+      return { ...stats, xp: roundTo(stats.xp + action.increment, 2) };
+    case "setLevel":
+      return { ...stats, level: action.new };
   }
 }

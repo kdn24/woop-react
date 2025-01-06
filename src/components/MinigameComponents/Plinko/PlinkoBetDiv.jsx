@@ -39,18 +39,29 @@ const PlinkoBetDiv = ({ spawnBall }) => {
   }
 
   function onBetChange(e) {
-    const value = parseFloat(e.target.value).toFixed(2);
-    if (value < 0) {
-      setBet(0);
-    } else {
-      setBet(roundTo(value, 2));
-    }
+    setBet(() => {
+      if (e.target.value.toString() == "") {
+        return "";
+      }
+      return roundTo(parseFloat(e.target.value), 2);
+    });
   }
 
   function onBetClick() {
     let score = stats.score;
+
+    if (bet == "" || isNaN(bet)) {
+      setError("Fill all boxes");
+      return;
+    }
+
     if (bet > score) {
-      setError("No Overbetting!");
+      setError("No Overbetting");
+      return;
+    }
+
+    if (bet.toString().includes("-")) {
+      setError("No negative bets");
       return;
     }
     setError("");
@@ -86,7 +97,7 @@ const PlinkoBetDiv = ({ spawnBall }) => {
         <input
           type="number"
           id="bet-input"
-          value={bet.toFixed(2)}
+          value={bet}
           onChange={onBetChange}
           step={0.01}
           min={0}

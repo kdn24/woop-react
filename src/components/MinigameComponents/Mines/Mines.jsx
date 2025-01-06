@@ -10,34 +10,7 @@ import MinesBetDiv from "./MinesBetDiv";
 import MinesGameDiv from "./MinesGameDiv";
 import "./Mines.css";
 import { roundTo } from "../../../App";
-
-const minesToMulti = {
-  1: 1.042,
-  2: 1.09,
-  3: 1.14,
-  4: 1.2,
-  5: 1.25,
-  6: 1.32,
-  7: 1.39,
-  8: 1.48,
-  9: 1.57,
-  10: 1.67,
-  11: 1.79,
-  12: 1.93,
-  13: 2.09,
-  14: 2.28,
-  15: 2.5,
-  16: 2.78,
-  17: 3.13,
-  18: 3.58,
-  19: 4.17,
-  20: 5.01,
-  21: 6.3,
-  22: 8.4,
-  23: 12.5,
-  24: 25,
-};
-const allInBonus = 1.3;
+import { use } from "react";
 
 // declare reducer variables
 const initialMinesVars = {
@@ -126,6 +99,8 @@ const Mines = () => {
         23: 12.5,
         24: 25,
       };
+  const multiplierOffset = 1.1;
+  const allInBonus = 1.3;
 
   // create array of increasing numbers for the number of mines
   let mineNumbers = Array.from(Array(25).keys());
@@ -147,7 +122,8 @@ const Mines = () => {
     let tile_id = `tile-${tile_num}`;
 
     // add this tile to clickedTiles
-    setClickedTiles([...clickedTiles, tile_id]);
+    let newClickedTiles = [...clickedTiles, tile_id];
+    setClickedTiles(newClickedTiles);
 
     if (mineList.includes(tile_id)) {
       // BITCH ASS LOSER DUMB ASS UGLY ASS LOSER FUCK YOU RAHHH
@@ -163,7 +139,7 @@ const Mines = () => {
       setTileStatus(updatedStatus);
 
       let newBet = vars.bet;
-      newBet *= minesToMulti[vars.mineCount];
+      newBet *= minesToMulti[vars.mineCount] * multiplierOffset;
       if (vars.allIn) newBet *= allInBonus;
       newBet = roundTo(newBet, 2);
       dispatch({ type: "setBet", new: newBet });

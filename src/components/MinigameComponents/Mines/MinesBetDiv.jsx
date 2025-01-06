@@ -58,8 +58,6 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
     const bet = initialBet;
     let score = stats.score;
 
-    console.log(initialMineCount);
-
     if (
       initialMineCount == null ||
       bet == null ||

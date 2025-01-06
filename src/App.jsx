@@ -6,6 +6,8 @@ import Main from "./components/Main/Main.jsx";
 import Games from "./components/Games/Games.jsx";
 import Stack from "./components/Upgrades/Stack/Stack.jsx";
 import Shop from "./components/Upgrades/Shop/Shop.jsx";
+import Stats from "./components/Stats/Stats.jsx";
+import LevelDisplay from "./components/LevelDisplay/LevelDisplay.jsx";
 import { BasicSkin } from "./assets/BasicSkin.jsx";
 import { MidnightSkin } from "./assets/MidnightSkin.jsx";
 import { StatsReducer } from "./StatsReducer.jsx";
@@ -69,6 +71,11 @@ const initialStats = {
     localStorage.getItem("clickerPower") != null
       ? parseFloat(localStorage.getItem("clickerPower"))
       : 0.01,
+  xp:
+    localStorage.getItem("xp") != null
+      ? parseFloat(localStorage.getItem("xp"))
+      : 0,
+  level: 0,
 };
 
 const App = () => {
@@ -98,6 +105,12 @@ const App = () => {
   useEffect(() => {
     localStorage.setItem("clickerPower", stats.clickerPower);
   }, [stats.clickerPower]);
+
+  useEffect(() => {
+    localStorage.setItem("xp", stats.xp);
+  }, [stats.xp]);
+
+  useEffect(() => {}, []);
 
   return (
     <StatsContext.Provider value={stats}>

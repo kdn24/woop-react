@@ -1,5 +1,10 @@
 import { useContext, useState } from "react";
-import { commaNumber, StatsContext, StatsDispatchContext } from "../../../App";
+import {
+  commaNumber,
+  roundTo,
+  StatsContext,
+  StatsDispatchContext,
+} from "../../../App";
 import ShopCard from "./ShopCard";
 import "./Shop.css";
 
@@ -33,8 +38,11 @@ const Shop = ({ setScreen }) => {
   }
 
   function onDoubleClickerPower() {
-    statsDispatch({ type: "setClickerPower", new: stats.clickerPower + 0.01 });
-    statsDispatch({ type: "decScore", decrement: clickerIncreasePowerPrice });
+    statsDispatch({
+      type: "setClickerPower",
+      new: roundTo(stats.clickerPower * 2, 2),
+    });
+    statsDispatch({ type: "decScore", decrement: clickerDoublePowerPrice });
 
     let newPrice = clickerDoublePowerPrice * 100;
     setClickerDoublePowerPrice(newPrice);

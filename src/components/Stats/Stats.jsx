@@ -9,9 +9,10 @@ const Stats = () => {
   ];
 
   return (
-    <div>
+    <div id="stats-div">
       <h1>Stats</h1>
-      <h3>{`$${commaNumber(stats.score)}`}</h3>
+      <h2 id="score-label">{`Score: $${commaNumber(stats.score)}`}</h2>
+      <h2 id=""></h2>
     </div>
   );
 };

@@ -70,11 +70,10 @@ const BlackjackGameDiv = ({
   function dealerPlay() {
     let total = dealerTotal;
     let newAceCount = dealerAceCount;
+    let newDeck = vars.deck;
+    let newDealerHand = vars.dealerHand;
 
     while (total < 17) {
-      let newDeck = vars.deck;
-      let newDealerHand = vars.dealerHand;
-
       let newCard = newDeck.shift();
       newCard = newCard.split("-");
       newDealerHand.push(newCard);

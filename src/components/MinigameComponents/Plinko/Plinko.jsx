@@ -16,17 +16,6 @@ const initialPlinkoVars = {
 const timeBetweenFrames = 25;
 const xSpacing = 30;
 const ySpacing = 34;
-const slotToMulti = {
-  1: 50,
-  2: 10,
-  3: 2,
-  4: 0.3,
-  5: 0,
-  6: 0.3,
-  7: 2,
-  8: 10,
-  9: 50,
-};
 
 export const plinkoVarsContext = createContext();
 export const plinkoVarsDispatchContext = createContext();
@@ -53,8 +42,17 @@ const Plinko = () => {
   const [pegList, setPegList] = useState();
   const [ballList, setBallList] = useState({});
   const [slotStatus, setSlotStatus] = useState(Array(9).fill(false));
-
-  function startGame() {}
+  const slotToMulti = {
+    1: 50,
+    2: 10,
+    3: 2.5,
+    4: 0.3,
+    5: 0,
+    6: 0.3,
+    7: 2.5,
+    8: 10,
+    9: 50,
+  };
 
   function tickerTick(lastTick = false) {
     setTicker(!lastTick);
@@ -63,10 +61,6 @@ const Plinko = () => {
         tickerTick(!lastTick);
       }, timeBetweenFrames);
     }
-  }
-
-  function resetGame() {
-    console.log("reset that shit");
   }
 
   function renderPegs(ctx) {
