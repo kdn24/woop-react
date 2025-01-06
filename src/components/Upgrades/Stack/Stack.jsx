@@ -63,7 +63,6 @@ const Stack = ({ setScreen }) => {
         </div>
         <div id="stack-board">
           <div id="store-div">
-            <h3 id="store-label">Shop refreshes every day</h3>
             {Object.keys(itemList).map((item) => (
               <ItemCard key={item} item={itemList[item]} addItem={addItem} />
             ))}
