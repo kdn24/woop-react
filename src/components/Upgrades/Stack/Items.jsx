@@ -33,15 +33,6 @@ const itemList = {
     height: 16,
     img: "./ItemImages/bb1.png",
   },
-  ak1: {
-    id: "ak1",
-    name: "Pew Pew",
-    price: 800,
-    exp: 50,
-    width: 34,
-    height: 68,
-    img: "./ItemImages/ak1.png",
-  },
   cb1: {
     id: "cb1",
     name: "Corgi Butt",
