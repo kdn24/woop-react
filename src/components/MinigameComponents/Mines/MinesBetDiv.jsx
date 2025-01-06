@@ -69,6 +69,11 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
       return;
     }
 
+    if (bet < 0) {
+      setError("No Negative Bets");
+      return;
+    }
+
     if (bet > score) {
       setError("No Overbetting");
       return;
