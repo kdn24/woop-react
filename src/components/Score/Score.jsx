@@ -12,7 +12,9 @@ const Score = () => {
   return (
     <>
       <div id="score-div">
-        <h3 id="score-display">{`$${commaNumber(stats.score.toFixed(2))}`}</h3>
+        <h3 id="score-display">{`$${stats.score.toLocaleString("fullwide", {
+          minimumFractionDigits: 2,
+        })}`}</h3>
       </div>
     </>
   );

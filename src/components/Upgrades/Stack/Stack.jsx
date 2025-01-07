@@ -32,7 +32,6 @@ const Stack = ({ setScreen }) => {
   }
 
   function addItem(id) {
-    let item = itemList[id];
     let newStack = [...stackIds, id];
     setStackIds(newStack);
   }
@@ -44,11 +43,23 @@ const Stack = ({ setScreen }) => {
     // calculate total height of stack
     let total = 0;
     stackIds.forEach((id) => {
-      total += itemList[id].height / 2;
+      if (id != "ak1") {
+        total += itemList[id].height / 2;
+      }
     });
     total = Math.round(total / 12);
     setTotalHeight(total);
   }, [stackIds]);
+
+  useEffect(() => {
+    let newStackIds = [];
+    for (let i = 0; i < stackIds.length; i++) {
+      if (stackIds[i] != "ak1") {
+        newStackIds.push(stackIds[i]);
+      }
+    }
+    setStackIds(newStackIds);
+  }, []);
 
   return (
     <>
@@ -71,6 +82,7 @@ const Stack = ({ setScreen }) => {
             <div id="stack-items-div">
               {stackIds.map((id, idx) => {
                 let item = itemList[id];
+                if (id == "ak1") return;
                 return (
                   <img
                     key={idx}

@@ -110,10 +110,6 @@ const App = () => {
     localStorage.setItem("xp", stats.xp);
   }, [stats.xp]);
 
-  useEffect(() => {
-    statsDispatch({ type: "setClickerPower", new: 0 })
-  }, []);
-
   return (
     <StatsContext.Provider value={stats}>
       <StatsDispatchContext.Provider value={dispatch}>

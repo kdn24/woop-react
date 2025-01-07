@@ -43,10 +43,10 @@ const Climb = ({ steps = 5 }) => {
   ];
   const [stepStatus, setStepStatus] = useState(Array(steps).fill(""));
   const stepToChance = stats.easyMode
-    ? [95, 85, 75, 65, 70]
-    : [92, 80, 53, 40, 35];
-  const stepToMultiplier = [1.1, 1.25, 2, 3, 5];
-  const allInBonus = 1.8;
+    ? [95, 85, 75, 65, 60] //
+    : [92, 80, 68, 50, 40]; //
+  const stepToMultiplier = [1.1, 1.25, 2, 3, 10];
+  const allInBonus = 2;
 
   const handleStepClick = () => {
     const randNum = Math.random() * 100;
