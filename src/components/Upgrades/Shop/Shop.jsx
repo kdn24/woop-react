@@ -120,6 +120,14 @@ const Shop = ({ setScreen }) => {
             onBuy={onHiloUpgrade}
             disabled={stats.unlockedGames.includes("hilo")}
           />
+          <ShopCard 
+            name="Reset Clicker"
+            price={0}
+            description="Reset your clicker to 0.01 if you want to for whatever reason"
+            onBuy={() => {
+              statsDispatch({ type: "setClickerPower", new: 0.01 })
+            }}
+          />
         </div>
       </div>
     </>
