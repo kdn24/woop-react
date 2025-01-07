@@ -31,7 +31,7 @@ const Clicker = () => {
     <div id="clicker-game-div">
       <div id="clicker-div">
         <button id="clicker-button" onClick={handleClick}>
-          {`+${stats.clickerPower}`}
+          {`+${stats.clickerPower.toLocaleString("fullWidth", { minimumFractionDigits: 2 })}`}
         </button>
         {shockwaves.map((shockwave) => (
           <div key={shockwave.id} className="shockwave"></div>
