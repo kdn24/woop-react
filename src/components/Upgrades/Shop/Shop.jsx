@@ -85,12 +85,14 @@ const Shop = ({ setScreen }) => {
             price={clickerIncreasePowerPrice}
             description={"Increase the power of the clicker by 0.01"}
             onBuy={onIncreaseClickerPower}
+            disabled={clickerIncreasePowerPrice >= 1000000000000000}
           />
           <ShopCard
             name={"Double Clicker Power"}
             price={clickerDoublePowerPrice}
             description={"Double clicker power"}
             onBuy={onDoubleClickerPower}
+            disabled={clickerDoublePowerPrice >= 10000000000000}
           />
           <ShopCard
             name="Mines"
