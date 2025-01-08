@@ -85,10 +85,6 @@ const Climb = ({ steps = 5 }) => {
     setStepStatus(Array(steps).fill(""));
   };
 
-  useEffect(() => {
-    statsDispatch({ type: "incScore", increment: 2 })
-  }, [stats.hardKey])
-
   return (
     <climbVarsContext.Provider value={vars}>
       <climbVarsDispatchContext.Provider value={dispatch}>

@@ -89,18 +89,6 @@ const App = () => {
 
   useEffect(() => {
     setSkin(MidnightSkin);
-
-    function onKeyUp(e) {
-      if (e.key == "j") {
-        dispatch({type: "hardKeyClick"})
-      }
-    }
-    document.addEventListener('keyup', onKeyUp);
-
-    // Don't forget to clean up
-    return function cleanup() {
-      document.removeEventListener('keyup', onKeyUp);
-    }
   }, []);
 
   useEffect(() => {
