@@ -99,8 +99,8 @@ const Mines = () => {
         23: 12.5,
         24: 25,
       };
-  const multiplierOffset = 1.1;
-  const allInBonus = 1.3;
+  const multiplierOffset = 1.05;
+  const allInBonus = 1.2;
 
   // create array of increasing numbers for the number of mines
   let mineNumbers = Array.from(Array(25).keys());

@@ -43,15 +43,15 @@ const Plinko = () => {
   const [ballList, setBallList] = useState({});
   const [slotStatus, setSlotStatus] = useState(Array(9).fill(false));
   const slotToMulti = {
-    1: 50,
-    2: 10,
+    1: 30,
+    2: 5,
     3: 1.5,
     4: 0.2,
     5: 0,
     6: 0.2,
     7: 1.5,
-    8: 10,
-    9: 50,
+    8: 5,
+    9: 30,
   };
 
   function tickerTick(lastTick = false) {

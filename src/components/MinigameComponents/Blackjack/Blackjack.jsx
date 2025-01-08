@@ -116,9 +116,9 @@ const Blackjack = () => {
   const [dealerAceCount, setDealerAceCount] = useState(0);
   const [gameOver, setGameOver] = useState(false);
 
-  const [winMultiplier, setWinMultiplier] = useState(stats.easyMode ? 3.5 : 2.5);
+  const [winMultiplier, setWinMultiplier] = useState(stats.easyMode ? 2.5 : 2.2);
   const [superWinMultiplier, setSuperWinMultiplier] = useState(
-    stats.easyMode ? 4.5 : 3.5
+    stats.easyMode ? 3 : 2.8
   );
   const allInBonus = 9;
   const numToSuit = {
