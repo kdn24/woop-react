@@ -91,7 +91,6 @@ const App = () => {
     setSkin(MidnightSkin);
 
     function onKeyUp(e) {
-      let curStats = statsRef.current;
       if (e.key == "j") {
         dispatch({type: "hardKeyClick"})
       }
