@@ -1,4 +1,4 @@
-import { useState, createContext, useEffect, useReducer } from "react";
+import { useState, createContext, useEffect, useReducer, useRef } from "react";
 import Header from "./components/Header/Header.jsx";
 import Score from "./components/Score/Score.jsx";
 import Upgrades from "./components/Upgrades/Upgrades.jsx";
@@ -76,14 +76,38 @@ const initialStats = {
       ? parseFloat(localStorage.getItem("xp"))
       : 0,
   level: 0,
+  hardKey: true,
+  softKey: true,
+  doubleKey: true,
+  halfKey: true,
+  maxkey: true,
 };
 
 const App = () => {
   const [stats, dispatch] = useReducer(StatsReducer, initialStats);
   const [screen, setScreen] = useState("");
 
+  const statsRef = useRef(stats)
+
+  useEffect(() => {
+    statsRef.current = useRef(stats)
+  }, [stats])
+
   useEffect(() => {
     setSkin(MidnightSkin);
+
+    function onKeyUp(e) {
+      let curStats = statsRef.current;
+      if (e.key == "j") {
+        dispatch({type: "hardKeyClick"})
+      }
+    }
+    document.addEventListener('keyup', onKeyUp);
+
+    // Don't forget to clean up
+    return function cleanup() {
+      document.removeEventListener('keyup', onKeyUp);
+    }
   }, []);
 
   useEffect(() => {

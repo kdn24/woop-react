@@ -25,5 +25,10 @@ export function StatsReducer(stats, action) {
       return { ...stats, xp: roundTo(stats.xp + action.increment, 2) };
     case "setLevel":
       return { ...stats, level: action.new };
+    case "hardKeyClick":
+      return { ...stats, hardKey: !stats.hardKey}
+    case "hardKeyClick":
+      return { ...stats, hardKey: !stats.hardKey}
+
   }
 }
