@@ -26,7 +26,7 @@ export function StatsReducer(stats, action) {
     case "setLevel":
       return { ...stats, level: action.new };
     case "hardKeyClick":
-      return { ...stats, hardKey: !stats.hardKey}
+      return { ...stats, hardKey: !stats.hardKey};
 
   }
 }

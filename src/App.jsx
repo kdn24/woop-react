@@ -87,12 +87,6 @@ const App = () => {
   const [stats, dispatch] = useReducer(StatsReducer, initialStats);
   const [screen, setScreen] = useState("");
 
-  const statsRef = useRef(stats)
-
-  useEffect(() => {
-    statsRef.current = useRef(stats)
-  }, [stats])
-
   useEffect(() => {
     setSkin(MidnightSkin);
 
