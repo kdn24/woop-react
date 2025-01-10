@@ -5,9 +5,9 @@
 }
 
 #minigame-div button {
-  width: 130px;
-  height: 130px;
-  margin: 15px;
+  width: 80%;
+  height: 150px;
+  margin: 2.5%;
   padding: 0;
   font-size: 2.5vw;
 }

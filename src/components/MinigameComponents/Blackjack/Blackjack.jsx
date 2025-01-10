@@ -4,6 +4,7 @@ import {
   useReducer,
   useEffect,
   useContext,
+  useRef,
 } from "react";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 import "./Blackjack.css";
@@ -116,11 +117,20 @@ const Blackjack = () => {
   const [dealerAceCount, setDealerAceCount] = useState(0);
   const [gameOver, setGameOver] = useState(false);
 
-  const [winMultiplier, setWinMultiplier] = useState(stats.easyMode ? 2.5 : 2.2);
+  const [winMultiplier, setWinMultiplier] = useState(
+    stats.easyMode ? 2.5 : 2.2
+  );
   const [superWinMultiplier, setSuperWinMultiplier] = useState(
     stats.easyMode ? 3 : 2.8
   );
   const allInBonus = 9;
+
+  const hardKeyRef = useRef();
+  const softKeyRef = useRef();
+  const doubleKeyRef = useRef();
+  const halfKeyRef = useRef();
+  const maxKeyRef = useRef();
+
   const numToSuit = {
     0: "c",
     1: "d",
@@ -283,6 +293,43 @@ const Blackjack = () => {
     dispatch({ type: "setGameMode", new: false });
   }
 
+  // handle key presses
+  const gameModeRef = useRef(vars.gameMode);
+  useEffect(() => {
+    function onKeyUp(e) {
+      if (!gameModeRef.current) {
+        switch (e.key) {
+          case "j":
+            return hardKeyRef.current.click();
+          case "i":
+            return doubleKeyRef.current.click();
+          case "o":
+            return halfKeyRef.current.click();
+          case "p":
+            return maxKeyRef.current.click();
+        }
+      } else {
+        switch (e.key) {
+          case "j":
+            return hardKeyRef.current.click();
+          case "k":
+            return softKeyRef.current.click();
+        }
+      }
+    }
+    document.addEventListener("keyup", onKeyUp);
+
+    // clean up
+    return () => {
+      document.removeEventListener("keyup", onKeyUp);
+    };
+  }, []);
+
+  // update gameModeRef for keybinds
+  useEffect(() => {
+    gameModeRef.current = vars.gameMode;
+  }, [vars.gameMode]);
+
   return (
     <>
       <blackjackVarsContext.Provider value={vars}>
@@ -341,9 +388,17 @@ const Blackjack = () => {
               initialPlayerAceCount={playerAceCount}
               initialDealerAceCount={dealerAceCount}
               resetGame={resetGame}
+              hardKey={hardKeyRef}
+              softKey={softKeyRef}
             />
           ) : (
-            <BlackjackBetDiv startGame={startGame} />
+            <BlackjackBetDiv
+              startGame={startGame}
+              hardKey={hardKeyRef}
+              doubleKey={doubleKeyRef}
+              halfKey={halfKeyRef}
+              maxKey={maxKeyRef}
+            />
           )}
         </blackjackVarsDispatchContext.Provider>
       </blackjackVarsContext.Provider>

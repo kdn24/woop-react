@@ -3,7 +3,7 @@ import { climbVarsContext, climbVarsDispatchContext } from "./Climb";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 import { roundTo } from "../../../App";
 
-const ClimbBetDiv = () => {
+const ClimbBetDiv = ({ hardKey, doubleKey, halfKey, maxKey }) => {
   const [vars, dispatch] = [
     useContext(climbVarsContext),
     useContext(climbVarsDispatchContext),
@@ -87,13 +87,13 @@ const ClimbBetDiv = () => {
     <>
       <div id="bet-div">
         <div>
-          <button className="bet-multi" onClick={onDoubleClick}>
+          <button className="bet-multi" onClick={onDoubleClick} ref={doubleKey}>
             2x
           </button>
-          <button className="bet-multi" onClick={onHalfClick}>
+          <button className="bet-multi" onClick={onHalfClick} ref={halfKey}>
             0.5x
           </button>
-          <button className="bet-multi" onClick={onMaxClick}>
+          <button className="bet-multi" onClick={onMaxClick} ref={maxKey}>
             MAX
           </button>
         </div>
@@ -108,7 +108,11 @@ const ClimbBetDiv = () => {
             color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
           }}
         />
-        <button id="bet-button" onClick={onBetClick}>
+        <button
+          id="bet-button"
+          onClick={onBetClick}
+          ref={!vars.gameMode ? hardKey : null}
+        >
           BET
         </button>
       </div>

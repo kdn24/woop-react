@@ -76,7 +76,7 @@ const initialStats = {
       ? parseFloat(localStorage.getItem("xp"))
       : 0,
   level: 0,
-  hardKey: true,
+  hardKey: "yamanbt",
   softKey: true,
   doubleKey: true,
   halfKey: true,
@@ -87,9 +87,19 @@ const App = () => {
   const [stats, dispatch] = useReducer(StatsReducer, initialStats);
   const [screen, setScreen] = useState("");
 
+  const curStats = useRef(stats);
+
+  useEffect(() => {
+    curStats.current = stats;
+  }, [stats]);
+
   useEffect(() => {
     setSkin(MidnightSkin);
   }, []);
+
+  useEffect(() => {
+    console.log("change");
+  }, [stats.hardKey]);
 
   useEffect(() => {
     localStorage.setItem("unlockedGames", stats.unlockedGames);

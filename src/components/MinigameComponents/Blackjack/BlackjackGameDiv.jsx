@@ -15,6 +15,8 @@ const BlackjackGameDiv = ({
   initialPlayerAceCount,
   initialDealerAceCount,
   resetGame,
+  hardKey,
+  softKey,
 }) => {
   const [vars, dispatch] = [
     useContext(blackjackVarsContext),
@@ -136,13 +138,28 @@ const BlackjackGameDiv = ({
         {vars.bet.toFixed(2)}
       </h1>
       <div id="game-div-buttons">
-        <button id="hit-button" onClick={onHitClicked} hidden={gameOver}>
+        <button
+          id="hit-button"
+          onClick={onHitClicked}
+          hidden={gameOver}
+          ref={hardKey}
+        >
           HIT
         </button>
-        <button id="stand-button" onClick={onStandClicked} hidden={gameOver}>
+        <button
+          id="stand-button"
+          onClick={onStandClicked}
+          hidden={gameOver}
+          ref={!gameOver ? softKey : null}
+        >
           STAND
         </button>
-        <button id="keep-button" onClick={onKeepClicked} hidden={!gameOver}>
+        <button
+          id="keep-button"
+          onClick={onKeepClicked}
+          hidden={!gameOver}
+          ref={gameOver ? softKey : null}
+        >
           KEEP
         </button>
       </div>

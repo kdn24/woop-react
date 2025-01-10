@@ -40,10 +40,11 @@
 
 #shop-cards-div {
   width: 100%;
-  height: calc(100% - 80px);
+  height: calc(100% - 90px);
 
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
 
   overflow-y: scroll;
 }
@@ -51,7 +52,7 @@
 #shop-card-div {
   height: 40%;
   width: 30%;
-  margin: 0 5px;
+  margin: 10px 5px;
 
   background-color: var(--disabled-button-bg);
   border-radius: 20px;

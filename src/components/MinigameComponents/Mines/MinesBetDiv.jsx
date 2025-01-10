@@ -2,7 +2,15 @@ import { useContext, useEffect, useState } from "react";
 import { minesVarsContext, minesVarsDispatchContext } from "./Mines";
 import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 
-const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
+const MinesBetDiv = ({
+  maxMines = 24,
+  placeMines,
+  calculateMulti,
+  hardKey,
+  doubleKey,
+  halfKey,
+  maxKey,
+}) => {
   const [vars, dispatch] = [
     useContext(minesVarsContext),
     useContext(minesVarsDispatchContext),
@@ -112,13 +120,13 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
   return (
     <>
       <div id="bet-div">
-        <button className="bet-multi" onClick={onDoubleClick}>
+        <button className="bet-multi" onClick={onDoubleClick} ref={doubleKey}>
           2x
         </button>
-        <button className="bet-multi" onClick={onHalfClick}>
+        <button className="bet-multi" onClick={onHalfClick} ref={halfKey}>
           0.5x
         </button>
-        <button className="bet-multi" onClick={onMaxClick}>
+        <button className="bet-multi" onClick={onMaxClick} ref={maxKey}>
           MAX
         </button>
         <input
@@ -138,7 +146,11 @@ const MinesBetDiv = ({ maxMines = 24, placeMines, calculateMulti }) => {
           min={1}
           max={maxMines}
         />
-        <button id="bet-button" onClick={onBetClicked}>
+        <button
+          id="bet-button"
+          onClick={onBetClicked}
+          ref={!vars.gameMode ? hardKey : null}
+        >
           BET
         </button>
       </div>

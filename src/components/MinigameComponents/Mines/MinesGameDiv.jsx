@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { minesVarsContext, minesVarsDispatchContext } from "../Mines/Mines";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 
-const MinesGameDiv = ({ resetGame }) => {
+const MinesGameDiv = ({ resetGame, softKey }) => {
   const [vars, dispatch] = [
     useContext(minesVarsContext),
     useContext(minesVarsDispatchContext),
@@ -36,7 +36,7 @@ const MinesGameDiv = ({ resetGame }) => {
       >
         {vars.bet.toFixed(2)}
       </h1>
-      <button id="keep-button" onClick={onKeepClicked}>
+      <button id="keep-button" onClick={onKeepClicked} ref={softKey}>
         KEEP
       </button>
     </div>

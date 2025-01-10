@@ -3,7 +3,7 @@ import { hiloVarsContext, hiloVarsDispatchContext } from "./Hilo";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 import { roundTo } from "../../../App";
 
-const HiloGameDiv = ({ resetGame }) => {
+const HiloGameDiv = ({ resetGame, softKey }) => {
   const [vars, dispatch] = [
     useContext(hiloVarsContext),
     useContext(hiloVarsDispatchContext),
@@ -36,6 +36,7 @@ const HiloGameDiv = ({ resetGame }) => {
         id="keep-button"
         onClick={onKeepClicked}
         disabled={vars.cards.length <= 1}
+        ref={softKey}
       >
         KEEP
       </button>

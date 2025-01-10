@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
   useContext,
+  useRef,
 } from "react";
 import PlinkoBetDiv from "./PlinkoBetDiv";
 import { StatsContext, StatsDispatchContext } from "../../../App";
@@ -42,16 +43,22 @@ const Plinko = () => {
   const [pegList, setPegList] = useState();
   const [ballList, setBallList] = useState({});
   const [slotStatus, setSlotStatus] = useState(Array(9).fill(false));
+
+  const hardKeyRef = useRef();
+  const doubleKeyRef = useRef();
+  const halfKeyRef = useRef();
+  const maxKeyRef = useRef();
+
   const slotToMulti = {
-    1: 30,
-    2: 5,
+    1: 50,
+    2: 8,
     3: 1.5,
     4: 0.2,
     5: 0,
     6: 0.2,
     7: 1.5,
-    8: 5,
-    9: 30,
+    8: 8,
+    9: 50,
   };
 
   function tickerTick(lastTick = false) {
@@ -192,6 +199,34 @@ const Plinko = () => {
     drawBalls(ctx, ballList);
   }, [ticker]);
 
+  // handle key presses
+  const gameModeRef = useRef(vars.gameMode);
+  useEffect(() => {
+    function onKeyUp(e) {
+      switch (e.key) {
+        case "j":
+          return hardKeyRef.current.click();
+        case "i":
+          return doubleKeyRef.current.click();
+        case "o":
+          return halfKeyRef.current.click();
+        case "p":
+          return maxKeyRef.current.click();
+      }
+    }
+    document.addEventListener("keyup", onKeyUp);
+
+    // clean up
+    return () => {
+      document.removeEventListener("keyup", onKeyUp);
+    };
+  }, []);
+
+  // update gameModeRef for keybinds
+  useEffect(() => {
+    gameModeRef.current = vars.gameMode;
+  }, [vars.gameMode]);
+
   return (
     <plinkoVarsContext.Provider value={vars}>
       <plinkoVarsDispatchContext.Provider value={dispatch}>
@@ -212,7 +247,13 @@ const Plinko = () => {
               ))}
           </div>
         </div>
-        <PlinkoBetDiv spawnBall={spawnBall} />
+        <PlinkoBetDiv
+          spawnBall={spawnBall}
+          hardKey={hardKeyRef}
+          doubleKey={doubleKeyRef}
+          halfKey={halfKeyRef}
+          maxKey={maxKeyRef}
+        />
       </plinkoVarsDispatchContext.Provider>
     </plinkoVarsContext.Provider>
   );

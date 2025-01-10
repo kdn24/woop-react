@@ -2,7 +2,7 @@ import { useContext, useState, useEffect } from "react";
 import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 import { plinkoVarsContext, plinkoVarsDispatchContext } from "./Plinko";
 
-const PlinkoBetDiv = ({ spawnBall }) => {
+const PlinkoBetDiv = ({ spawnBall, hardKey, doubleKey, halfKey, maxKey }) => {
   const [vars, dispatch] = [
     useContext(plinkoVarsContext),
     useContext(plinkoVarsDispatchContext),
@@ -84,13 +84,13 @@ const PlinkoBetDiv = ({ spawnBall }) => {
     <>
       <div id="bet-div">
         <div>
-          <button className="bet-multi" onClick={onDoubleClick}>
+          <button className="bet-multi" onClick={onDoubleClick} ref={doubleKey}>
             2x
           </button>
-          <button className="bet-multi" onClick={onHalfClick}>
+          <button className="bet-multi" onClick={onHalfClick} ref={halfKey}>
             0.5x
           </button>
-          <button className="bet-multi" onClick={onMaxClick}>
+          <button className="bet-multi" onClick={onMaxClick} ref={maxKey}>
             MAX
           </button>
         </div>
@@ -102,7 +102,7 @@ const PlinkoBetDiv = ({ spawnBall }) => {
           step={0.01}
           min={0}
         />
-        <button id="bet-button" onClick={onBetClick}>
+        <button id="bet-button" onClick={onBetClick} ref={hardKey}>
           BET
         </button>
       </div>

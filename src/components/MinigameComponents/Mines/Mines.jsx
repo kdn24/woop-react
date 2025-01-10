@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
   useContext,
+  useRef,
 } from "react";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 import MinesBetDiv from "./MinesBetDiv";
@@ -102,6 +103,13 @@ const Mines = () => {
   const multiplierOffset = 1.05;
   const allInBonus = 1.2;
 
+  const [curTile, setCurTile] = useState(0);
+  const hardKeyRef = useRef();
+  const softKeyRef = useRef();
+  const doubleKeyRef = useRef();
+  const halfKeyRef = useRef();
+  const maxKeyRef = useRef();
+
   // create array of increasing numbers for the number of mines
   let mineNumbers = Array.from(Array(25).keys());
 
@@ -144,6 +152,14 @@ const Mines = () => {
       newBet = roundTo(newBet, 2);
       dispatch({ type: "setBet", new: newBet });
     }
+
+    // handle curTile
+    let newCurTile = 0;
+    while (newClickedTiles.includes(`tile-${newCurTile}`)) {
+      newCurTile += 1;
+    }
+    console.log(newCurTile);
+    setCurTile(newCurTile);
   }
 
   function endGame(updatedStatus) {
@@ -164,6 +180,7 @@ const Mines = () => {
   function resetGame() {
     setTileStatus(Array(25).fill(""));
     setGameOver(false);
+    setCurTile(0);
   }
 
   // on MOUNT and GAME MODE change
@@ -171,6 +188,43 @@ const Mines = () => {
     if (vars.gameMode == false) {
       setClickedTiles([]);
     }
+  }, [vars.gameMode]);
+
+  // handle key presses
+  const gameModeRef = useRef(vars.gameMode);
+  useEffect(() => {
+    function onKeyUp(e) {
+      if (!gameModeRef.current) {
+        switch (e.key) {
+          case "j":
+            return hardKeyRef.current.click();
+          case "i":
+            return doubleKeyRef.current.click();
+          case "o":
+            return halfKeyRef.current.click();
+          case "p":
+            return maxKeyRef.current.click();
+        }
+      } else {
+        switch (e.key) {
+          case "j":
+            return hardKeyRef.current.click();
+          case "k":
+            return softKeyRef.current.click();
+        }
+      }
+    }
+    document.addEventListener("keyup", onKeyUp);
+
+    // clean up
+    return () => {
+      document.removeEventListener("keyup", onKeyUp);
+    };
+  }, []);
+
+  // update gameModeRef for keybinds
+  useEffect(() => {
+    gameModeRef.current = vars.gameMode;
   }, [vars.gameMode]);
 
   return (
@@ -193,6 +247,13 @@ const Mines = () => {
                     onClick={() => {
                       onTileCLicked(tile + row * 5);
                     }}
+                    ref={
+                      vars.gameMode
+                        ? curTile == tile + row * 5
+                          ? hardKeyRef
+                          : null
+                        : null
+                    }
                   ></button>
                 ))}
                 <br />
@@ -200,9 +261,15 @@ const Mines = () => {
             ))}
           </div>
           {vars.gameMode ? (
-            <MinesGameDiv resetGame={resetGame} />
+            <MinesGameDiv resetGame={resetGame} softKey={softKeyRef} />
           ) : (
-            <MinesBetDiv placeMines={placeMines} />
+            <MinesBetDiv
+              placeMines={placeMines}
+              hardKey={hardKeyRef}
+              doubleKey={doubleKeyRef}
+              halfKey={halfKeyRef}
+              maxKey={maxKeyRef}
+            />
           )}
         </minesVarsDispatchContext.Provider>
       </minesVarsContext.Provider>

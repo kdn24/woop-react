@@ -2,7 +2,7 @@ import { useContext, useState, useEffect } from "react";
 import { hiloVarsContext, hiloVarsDispatchContext } from "./Hilo";
 import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 
-const HiloBetDiv = ({ startGame }) => {
+const HiloBetDiv = ({ startGame, hardKey, doubleKey, halfKey, maxKey }) => {
   const [vars, dispatch] = [
     useContext(hiloVarsContext),
     useContext(hiloVarsDispatchContext),
@@ -84,13 +84,13 @@ const HiloBetDiv = ({ startGame }) => {
     <>
       <div id="bet-div">
         <div>
-          <button className="bet-multi" onClick={onDoubleClick}>
+          <button className="bet-multi" onClick={onDoubleClick} ref={doubleKey}>
             2x
           </button>
-          <button className="bet-multi" onClick={onHalfClick}>
+          <button className="bet-multi" onClick={onHalfClick} ref={halfKey}>
             0.5x
           </button>
-          <button className="bet-multi" onClick={onMaxClick}>
+          <button className="bet-multi" onClick={onMaxClick} ref={maxKey}>
             MAX
           </button>
         </div>
@@ -103,7 +103,11 @@ const HiloBetDiv = ({ startGame }) => {
             color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
           }}
         />
-        <button id="bet-button" onClick={onBetClicked}>
+        <button
+          id="bet-button"
+          onClick={onBetClicked}
+          ref={!vars.gameMode ? hardKey : null}
+        >
           BET
         </button>
       </div>

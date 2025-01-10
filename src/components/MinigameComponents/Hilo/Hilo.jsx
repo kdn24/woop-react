@@ -1,4 +1,11 @@
-import { createContext, useReducer, useState, useContext } from "react";
+import {
+  createContext,
+  useReducer,
+  useState,
+  useContext,
+  useEffect,
+  useRef,
+} from "react";
 import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 import HiloBetDiv from "./HiloBetDiv";
 import HiloGameDiv from "./HiloGameDiv";
@@ -97,6 +104,13 @@ const Hilo = () => {
   const multiplier = stats.easyMode ? 1.45 : 1.3;
   const allInBonus = 1.4;
 
+  const hardKeyRef = useRef();
+  const softKeyRef = useRef();
+  const lowKeyRef = useRef();
+  const doubleKeyRef = useRef();
+  const halfKeyRef = useRef();
+  const maxKeyRef = useRef();
+
   function startGame() {
     dealFirstCard();
   }
@@ -165,6 +179,46 @@ const Hilo = () => {
     dispatch({ type: "setBet", new: 0 });
   }
 
+  // handle key presses
+  const gameModeRef = useRef(vars.gameMode);
+  useEffect(() => {
+    function onKeyUp(e) {
+      if (!gameModeRef.current) {
+        switch (e.key) {
+          case "j":
+            return hardKeyRef.current.click();
+          case "i":
+            return doubleKeyRef.current.click();
+          case "o":
+            return halfKeyRef.current.click();
+          case "p":
+            return maxKeyRef.current.click();
+        }
+      } else {
+        switch (e.key) {
+          case "j":
+            return hardKeyRef.current.click();
+          case "k":
+            return softKeyRef.current.click();
+          case "l":
+            return lowKeyRef.current.click();
+        }
+      }
+    }
+
+    document.addEventListener("keyup", onKeyUp);
+
+    // clean up
+    return () => {
+      document.removeEventListener("keyup", onKeyUp);
+    };
+  }, []);
+
+  // update gameModeRef for keybinds
+  useEffect(() => {
+    gameModeRef.current = vars.gameMode;
+  }, [vars.gameMode]);
+
   return (
     <hiloVarsContext.Provider value={vars}>
       <hiloVarsDispatchContext.Provider value={dispatch}>
@@ -186,6 +240,7 @@ const Hilo = () => {
               id="high-button"
               onClick={onHigherClicked}
               disabled={(status == "lose" ? true : false) || !vars.gameMode}
+              ref={vars.gameMode ? hardKeyRef : null}
             >
               <img src="/gameItemTextures/HighIcon.png" alt="Higher" />
               <h3>Higher</h3>
@@ -194,6 +249,7 @@ const Hilo = () => {
               id="low-button"
               onClick={onLowerClicked}
               disabled={(status == "lose" ? true : false) || !vars.gameMode}
+              ref={lowKeyRef}
             >
               <h3>Lower</h3>
               <img src="/gameItemTextures/LowIcon.png" alt="Lower" />
@@ -201,9 +257,15 @@ const Hilo = () => {
           </div>
         </div>
         {vars.gameMode ? (
-          <HiloGameDiv resetGame={resetGame} />
+          <HiloGameDiv resetGame={resetGame} softKey={softKeyRef} />
         ) : (
-          <HiloBetDiv startGame={startGame} />
+          <HiloBetDiv
+            startGame={startGame}
+            hardKey={hardKeyRef}
+            doubleKey={doubleKeyRef}
+            halfKey={halfKeyRef}
+            maxKey={maxKeyRef}
+          />
         )}
       </hiloVarsDispatchContext.Provider>
     </hiloVarsContext.Provider>

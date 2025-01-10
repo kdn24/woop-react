@@ -3,7 +3,7 @@ import { climbVarsContext, climbVarsDispatchContext } from "./Climb";
 import { StatsContext, StatsDispatchContext } from "../../../App";
 import { roundTo } from "../../../App";
 
-const ClimbGameDiv = (props) => {
+const ClimbGameDiv = ({ resetGame, softKey }) => {
   const [vars, dispatch] = [
     useContext(climbVarsContext),
     useContext(climbVarsDispatchContext),
@@ -21,7 +21,7 @@ const ClimbGameDiv = (props) => {
 
     statsDispatch({ type: "setScore", new: newScore });
 
-    props.resetGame();
+    resetGame();
 
     dispatch({ type: "resetStepNum" });
     dispatch({ type: "setGameMode", new: false });
@@ -37,7 +37,7 @@ const ClimbGameDiv = (props) => {
       >
         {vars.bet}
       </h1>
-      <button id="keep-button" onClick={onKeepClicked}>
+      <button id="keep-button" onClick={onKeepClicked} ref={softKey}>
         KEEP
       </button>
     </div>

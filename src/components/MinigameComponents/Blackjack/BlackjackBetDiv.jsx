@@ -5,7 +5,13 @@ import {
 } from "./Blackjack";
 import { roundTo, StatsContext, StatsDispatchContext } from "../../../App";
 
-const BlackjackBetDiv = ({ startGame }) => {
+const BlackjackBetDiv = ({
+  startGame,
+  hardKey,
+  doubleKey,
+  halfKey,
+  maxKey,
+}) => {
   const [vars, dispatch] = [
     useContext(blackjackVarsContext),
     useContext(blackjackVarsDispatchContext),
@@ -90,13 +96,13 @@ const BlackjackBetDiv = ({ startGame }) => {
     <>
       <div id="bet-div">
         <div>
-          <button className="bet-multi" onClick={onDoubleClick}>
+          <button className="bet-multi" onClick={onDoubleClick} ref={doubleKey}>
             2x
           </button>
-          <button className="bet-multi" onClick={onHalfClick}>
+          <button className="bet-multi" onClick={onHalfClick} ref={halfKey}>
             0.5x
           </button>
-          <button className="bet-multi" onClick={onMaxClick}>
+          <button className="bet-multi" onClick={onMaxClick} ref={maxKey}>
             MAX
           </button>
         </div>
@@ -109,7 +115,11 @@ const BlackjackBetDiv = ({ startGame }) => {
             color: vars.allIn ? "var(--super-win-bg)" : "var(--main-text)",
           }}
         />
-        <button id="bet-button" onClick={onBetClicked}>
+        <button
+          id="bet-button"
+          onClick={onBetClicked}
+          ref={!vars.gameMode ? hardKey : null}
+        >
           BET
         </button>
       </div>
