@@ -50,7 +50,7 @@ const Plinko = () => {
   const maxKeyRef = useRef();
 
   const slotToMulti = {
-    1: 50,
+    1: 40,
     2: 8,
     3: 1.5,
     4: 0.2,
@@ -58,7 +58,7 @@ const Plinko = () => {
     6: 0.2,
     7: 1.5,
     8: 8,
-    9: 50,
+    9: 40,
   };
 
   function tickerTick(lastTick = false) {
