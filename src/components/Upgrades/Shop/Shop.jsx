@@ -76,9 +76,9 @@ const Shop = ({ setScreen }) => {
         <button id="shop-exit-button" onClick={onExitClicked}>
           Exit
         </button>
-        <h2 id="shop-money-label">{`$${commaNumber(
-          stats.score.toFixed(2)
-        )}`}</h2>
+        <h2 id="shop-money-label">{`$${stats.score.toLocaleString("fullwide", {
+          minimumFractionDigits: 2,
+        })}`}</h2>
         <div id="shop-cards-div">
           <ShopCard
             name={"Increase Clicker Power"}
@@ -122,12 +122,12 @@ const Shop = ({ setScreen }) => {
             onBuy={onHiloUpgrade}
             disabled={stats.unlockedGames.includes("hilo")}
           />
-          <ShopCard 
+          <ShopCard
             name="Reset Clicker"
             price={0}
             description="Reset your clicker to 0.01 if you want to for whatever reason"
             onBuy={() => {
-              statsDispatch({ type: "setClickerPower", new: 0.01 })
+              statsDispatch({ type: "setClickerPower", new: 0.01 });
             }}
           />
         </div>

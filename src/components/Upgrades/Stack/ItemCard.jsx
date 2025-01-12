@@ -30,8 +30,9 @@ const ItemCard = ({ item, addItem }) => {
   return (
     <div className="item-card" style={buttonStatus ? { opacity: 0.2 } : {}}>
       <h2 className="item-name-label">{item.name}</h2>
-      <h3 className="item-price-label">{`$${commaNumber(
-        item.price.toString()
+      <h3 className="item-price-label">{`$${item.price.toLocaleString(
+        "fullwide",
+        { minimumFractionDigits: 2 }
       )}`}</h3>
       <img
         className="item-img"

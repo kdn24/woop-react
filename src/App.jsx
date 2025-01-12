@@ -76,11 +76,6 @@ const initialStats = {
       ? parseFloat(localStorage.getItem("xp"))
       : 0,
   level: 0,
-  hardKey: "yamanbt",
-  softKey: true,
-  doubleKey: true,
-  halfKey: true,
-  maxkey: true,
 };
 
 const App = () => {
@@ -93,6 +88,7 @@ const App = () => {
     curStats.current = stats;
   }, [stats]);
 
+  // set skin; set lastLogin to today
   useEffect(() => {
     setSkin(MidnightSkin);
   }, []);

@@ -5,7 +5,6 @@ const itemList = {
     price: 5,
     width: 4,
     height: 4,
-    img: "./ItemImages/rc1.png",
   },
   bm1: {
     id: "bm1",
@@ -13,7 +12,6 @@ const itemList = {
     price: 5.5,
     width: 8,
     height: 8,
-    img: "./ItemImages/bm1.png",
   },
   bb2: {
     id: "bb2",
@@ -22,7 +20,6 @@ const itemList = {
     exp: 2.5,
     width: 19,
     height: 19,
-    img: "./ItemImages/bb2.png",
   },
   bb1: {
     id: "bb1",
@@ -31,7 +28,6 @@ const itemList = {
     exp: 1,
     width: 16,
     height: 16,
-    img: "./ItemImages/bb1.png",
   },
   cb1: {
     id: "cb1",
@@ -40,7 +36,6 @@ const itemList = {
     exp: 150,
     width: 26,
     height: 26,
-    img: "./ItemImages/cb1.png",
   },
   px1: {
     id: "px1",
@@ -49,7 +44,6 @@ const itemList = {
     exp: 500,
     width: 22,
     height: 30,
-    img: "./ItemImages/px1.png",
   },
   lj1: {
     id: "lj1",
@@ -58,7 +52,6 @@ const itemList = {
     exp: 100000,
     width: 81,
     height: 162,
-    img: "./ItemImages/lj1.png",
   },
   ct1: {
     id: "ct1",
@@ -66,15 +59,62 @@ const itemList = {
     price: 79990,
     width: 174,
     height: 440,
-    img: "./ItemImages/ct1.png",
   },
   gp1: {
     id: "gp1",
     name: "Grand Piano",
     price: 20000,
-    width: 40,
-    height: 40,
-    img: "./ItemImages/gp1.png",
+    width: 122,
+    height: 112,
+  },
+  tb1: {
+    id: "tb1",
+    name: "Tetris Block",
+    price: 2000,
+    width: 80,
+    height: 80,
+  },
+  gb1: {
+    id: "gb1",
+    name: "Gold Bar",
+    price: 90000,
+    width: 20,
+    height: 20,
+  },
+  fk1: {
+    id: "fk1",
+    name: "Frog with a Knife",
+    price: 1250,
+    width: 30,
+    height: 30,
+  },
+  es1: {
+    id: "es1",
+    name: "Ed Sheeran",
+    price: 225000000,
+    width: 45,
+    height: 136,
+  },
+  as1: {
+    id: "as1",
+    name: "Arnold Schwarzenegger",
+    price: 1100000000000,
+    width: 140,
+    height: 148,
+  },
+  cc1: {
+    id: "cc1",
+    name: "Cherry Coke 2-liter",
+    price: 4.5,
+    width: 14,
+    height: 28,
+  },
+  af1: {
+    id: "af1",
+    name: "Air Fryer",
+    price: 90,
+    width: 28,
+    height: 28,
   },
 };
 

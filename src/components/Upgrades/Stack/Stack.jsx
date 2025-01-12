@@ -1,6 +1,7 @@
 import { useEffect, useState, useContext } from "react";
 import itemList from "./Items";
 import ItemCard from "./ItemCard";
+import { dailyItems } from "./DailyItems";
 import {
   commaNumber,
   roundTo,
@@ -26,16 +27,20 @@ const Stack = ({ setScreen }) => {
       : [];
   });
   const [totalHeight, setTotalHeight] = useState(0);
+  const [shopItems, setShopItems] = useState([]);
 
+  // set screen to nothing
   function onExitClicked() {
     setScreen("");
   }
 
+  // add new item to stackIds
   function addItem(id) {
     let newStack = [...stackIds, id];
     setStackIds(newStack);
   }
 
+  // handle saving stack
   useEffect(() => {
     // compress save stack to local storage
     localStorage.setItem("storedStack", stackIds.join(","));
@@ -51,6 +56,7 @@ const Stack = ({ setScreen }) => {
     setTotalHeight(total);
   }, [stackIds]);
 
+  // replace all ak1s with nothing
   useEffect(() => {
     let newStackIds = [];
     for (let i = 0; i < stackIds.length; i++) {
@@ -59,6 +65,14 @@ const Stack = ({ setScreen }) => {
       }
     }
     setStackIds(newStackIds);
+
+    let today = new Date();
+    let dd = String(today.getDate()).padStart(2, "0");
+    let mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0
+    let yyyy = today.getFullYear();
+    today = mm + "/" + dd + "/" + yyyy;
+
+    setShopItems(dailyItems[today]);
   }, []);
 
   return (
@@ -74,7 +88,8 @@ const Stack = ({ setScreen }) => {
         </div>
         <div id="stack-board">
           <div id="store-div">
-            {Object.keys(itemList).map((item) => (
+            <h2 id="store-label">Shop refreshes every day</h2>
+            {shopItems.map((item) => (
               <ItemCard key={item} item={itemList[item]} addItem={addItem} />
             ))}
           </div>
