@@ -3,33 +3,59 @@
 
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
 }
 
-#stack-button,
-#shop-button {
+#upgrade-buttons-div {
   width: 100%;
-  height: 150px;
-  margin: 10px 0 10px 25px;
 
-  font-size: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
+#stack-button,
+#shop-button,
+#help-button {
+  width: 70%;
+  height: 80px;
+  margin: 15px 0 0;
+
+  font-size: 35px;
+}
+
+#stack-button {
   color: var(--win-bg);
+}
+
+#shop-button,
+#help-button {
+  color: var(--main-text);
 }
 
 @media (max-width: 700px) {
   #upgrade-div {
-    width: 100vw;
+    width: 100svw;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
   }
 
+  #upgrade-buttons-div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    margin: 10px 0;
+  }
+
   #stack-button,
-  #shop-button {
-    width: 35vw;
+  #shop-button,
+  #help-button {
+    width: 25vw;
     height: 50px;
-    margin: 0 5px 20px;
 
     font-size: 20px;
   }

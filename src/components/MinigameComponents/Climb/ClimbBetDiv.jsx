@@ -66,7 +66,6 @@ const ClimbBetDiv = ({ hardKey, doubleKey, halfKey, maxKey }) => {
     setError("");
 
     score = roundTo(score - bet, 2);
-    console.log(bet);
 
     // Update bet and score
     dispatch({ type: "setBet", new: bet });

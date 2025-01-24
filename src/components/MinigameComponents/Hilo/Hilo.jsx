@@ -101,6 +101,7 @@ const Hilo = () => {
   ];
   const [deck, setDeck] = useState(ShuffledDeck());
   const [status, setStatus] = useState("neutral");
+  const [flippedCards, setFlippedCards] = useState(1);
   const multiplier = stats.easyMode ? 1.45 : 1.3;
   const allInBonus = 1.4;
 
@@ -137,6 +138,12 @@ const Hilo = () => {
     if (vars.allIn) newBet *= allInBonus;
     newBet = roundTo(newBet, 2);
     dispatch({ type: "setBet", new: newBet });
+
+    let newFlippedCards = flippedCards;
+    newFlippedCards += 1;
+    setFlippedCards(newFlippedCards);
+    if (newFlippedCards > stats.hiloCardBest)
+      statsDispatch({ type: "setHiloCardBest", new: newFlippedCards });
   }
 
   // deal card; check if lost
@@ -155,6 +162,12 @@ const Hilo = () => {
     if (vars.allIn) newBet *= allInBonus;
     newBet = roundTo(newBet, 2);
     dispatch({ type: "setBet", new: newBet });
+
+    let newFlippedCards = flippedCards;
+    newFlippedCards += 1;
+    setFlippedCards(newFlippedCards);
+    if (newFlippedCards > stats.hiloCardBest)
+      statsDispatch({ type: "setHiloCardBest", new: newFlippedCards });
   }
 
   // replace the empty card with an actual card
@@ -177,6 +190,7 @@ const Hilo = () => {
   function loseGame() {
     setStatus("lose");
     dispatch({ type: "setBet", new: 0 });
+    setFlippedCards(1);
   }
 
   // handle key presses

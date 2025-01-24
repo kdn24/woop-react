@@ -142,6 +142,7 @@ const BlackjackGameDiv = ({
           id="hit-button"
           onClick={onHitClicked}
           hidden={gameOver}
+          disabled={gameOver}
           ref={hardKey}
         >
           HIT
@@ -150,6 +151,7 @@ const BlackjackGameDiv = ({
           id="stand-button"
           onClick={onStandClicked}
           hidden={gameOver}
+          disabled={gameOver}
           ref={!gameOver ? softKey : null}
         >
           STAND

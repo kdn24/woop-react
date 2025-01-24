@@ -29,7 +29,7 @@
 }
 
 #stack-stats-div {
-  height: 15%;
+  height: 20%;
 
   display: flex;
   flex-direction: column;
@@ -38,18 +38,29 @@
   color: var(--score-text);
   font-size: 20px;
   margin: 1px;
+
+  overflow-x: scroll;
 }
 
 #stack-stats-div h1 {
   margin: 0;
 }
-
 #stack-stats-div h2 {
-  margin: 0;
+  margin: 0 30px;
+}
+#stack-height-display {
+  color: var(--level-text);
+}
+#stack-worth-display {
+  color: var(--rebirth-text);
+}
+#stack-measurements-div {
+  display: flex;
+  justify-content: center;
 }
 
 #stack-board {
-  height: calc(80% - 20px);
+  height: 70%;
   display: flex;
   justify-content: space-evenly;
 }

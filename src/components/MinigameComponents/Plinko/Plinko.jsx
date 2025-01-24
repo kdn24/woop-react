@@ -176,6 +176,15 @@ const Plinko = () => {
       let newValue = ball.value * slotToMulti[slotNum];
       let newScore = stats.score + newValue;
       statsDispatch({ type: "setScore", new: newScore });
+
+      if (slotNum == 1 || slotNum == 9) {
+        console.log("yes");
+        statsDispatch({
+          type: "setPlinkoSuperWins",
+          new: stats.plinkoSuperWins + 1,
+        });
+      }
+
       delete ballList[id];
     }
   }

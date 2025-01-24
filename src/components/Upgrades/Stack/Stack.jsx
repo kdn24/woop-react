@@ -40,7 +40,7 @@ const Stack = ({ setScreen }) => {
     setStackIds(newStack);
   }
 
-  // handle saving stack
+  // handle saving stack; calculate height
   useEffect(() => {
     // compress save stack to local storage
     localStorage.setItem("storedStack", stackIds.join(","));
@@ -54,6 +54,16 @@ const Stack = ({ setScreen }) => {
     });
     total = Math.round(total / 12);
     setTotalHeight(total);
+    statsDispatch({ type: "setStackHeight", new: total });
+
+    // calculate total worth of stack
+    let worth = 0;
+    stackIds.forEach((id) => {
+      if (id != "ak1") {
+        worth += itemList[id].price;
+      }
+    });
+    worth = statsDispatch({ type: "setStackWorth", new: worth });
   }, [stackIds]);
 
   // replace all ak1s with nothing
@@ -83,8 +93,13 @@ const Stack = ({ setScreen }) => {
           Exit
         </button>
         <div id="stack-stats-div">
-          <h1>{`$${commaNumber(stats.score.toFixed(2))}`}</h1>
-          <h2>{`${totalHeight}ft`}</h2>
+          <h1>{`$${stats.score.toLocaleString("fullwide", {
+            minimumFractionDigits: 2,
+          })}`}</h1>
+          <div id="stack-measurements-div">
+            <h2 id="stack-height-display">{`${stats.stackHeight}ft`}</h2>
+            <h2 id="stack-worth-display">{`$${stats.stackWorth}`}</h2>
+          </div>
         </div>
         <div id="stack-board">
           <div id="store-div">

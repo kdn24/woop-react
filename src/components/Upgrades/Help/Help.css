@@ -1,0 +1,46 @@
+#help-overlay {
+  width: 100vw;
+  height: auto;
+  top: 0;
+  bottom: 0;
+
+  background-color: rgb(117, 117, 117);
+  opacity: 60%;
+
+  position: absolute;
+}
+
+#help-window {
+  width: 80%;
+  height: 80%;
+  left: calc(20% / 2);
+  top: calc(20% / 2);
+
+  background-color: var(--main-bg);
+
+  position: absolute;
+  z-index: 1;
+}
+
+#help-exit-button {
+  width: 80px;
+  height: 30px;
+  left: 8px;
+  top: 8px;
+}
+
+#help-label {
+  text-align: center;
+}
+
+#help-body {
+  height: 70%;
+
+  margin: 0 60px;
+
+  overflow-y: scroll;
+}
+
+#help-body p {
+  margin: 10px 0;
+}

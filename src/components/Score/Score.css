@@ -1,3 +1,8 @@
+#level-display {
+  position: absolute;
+  font-size: 20px;
+}
+
 #score-div {
   width: 100%;
   display: flex;

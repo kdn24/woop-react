@@ -50,10 +50,10 @@ const Climb = ({ steps = 5 }) => {
   ];
   const [stepStatus, setStepStatus] = useState(Array(steps).fill(""));
   const stepToChance = stats.easyMode
-    ? [95, 83, 75, 62, 33] //
-    : [92, 79, 55, 43, 23]; //
-  const stepToMultiplier = [1.1, 1.25, 2, 3, 10];
-  const allInBonus = 1.8;
+    ? [93, 82, 75, 62, 33] //
+    : [91, 77, 65, 46, 25]; //
+  const stepToMultiplier = [1.25, 1.5, 2 , 3, 10];
+  const allInBonus = 1.4;
 
   const hardKeyRef = useRef();
   const softKeyRef = useRef();
@@ -71,12 +71,17 @@ const Climb = ({ steps = 5 }) => {
       updatedStatus[currentStep] = "win";
       setStepStatus(updatedStatus);
 
-      let newBet = roundTo(vars.bet * stepToMultiplier[currentStep], 2);
-      if (vars.allIn) newBet = roundTo(newBet * allInBonus, 2);
+      let mult = stepToMultiplier[currentStep];
+      if (vars.allIn) mult = mult ** allInBonus;
+      let newBet = roundTo(vars.bet * mult, 2);
       dispatch({ type: "setBet", new: newBet });
 
       if (vars.stepNum == steps) {
         setStepStatus(updatedStatus.map(() => "super-win"));
+        statsDispatch({
+          type: "setClimbSuperWins",
+          new: stats.climbSuperWins + 1,
+        });
         dispatch({ type: "boomStepNum" });
       } else {
         dispatch({ type: "incStepNum" });
@@ -117,10 +122,15 @@ const Climb = ({ steps = 5 }) => {
           case "p":
             return maxKeyRef.current.click();
         }
-      } else {
+      } else if (!stepStatus.includes("lose")) {
         switch (e.key) {
           case "j":
             return hardKeyRef.current.click();
+          case "k":
+            return softKeyRef.current.click();
+        }
+      } else {
+        switch (e.key) {
           case "k":
             return softKeyRef.current.click();
         }

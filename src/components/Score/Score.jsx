@@ -12,6 +12,7 @@ const Score = () => {
   return (
     <>
       <div id="score-div">
+        <h4 id="level-display">{`LVL ${stats.level}`}</h4>
         <h3 id="score-display">{`$${stats.score.toLocaleString("fullwide", {
           minimumFractionDigits: 2,
         })}`}</h3>

@@ -16,7 +16,7 @@ const Shop = ({ setScreen }) => {
   const [clickerIncreasePowerPrice, setClickerIncreasePowerPrice] = useState(
     localStorage.getItem("clickerIncreasePowerPrice") != null
       ? parseInt(localStorage.getItem("clickerIncreasePowerPrice"))
-      : 100
+      : 10
   );
   const [clickerDoublePowerPrice, setClickerDoublePowerPrice] = useState(
     localStorage.getItem("clickerDoublePowerPrice") != null
@@ -97,28 +97,28 @@ const Shop = ({ setScreen }) => {
           <ShopCard
             name="Mines"
             price={20}
-            description="Get to play Mines, the funnest game of all time."
+            description="It's like minesweeper, but like also not"
             onBuy={onMinesUpgrade}
             disabled={stats.unlockedGames.includes("mines")}
           />
           <ShopCard
             name="Blackjack"
             price={1000}
-            description="Get to play Blackjack, the funnest game of all time."
+            description="Hit or stand, don't bust."
             onBuy={onBlackjackUpgrade}
             disabled={stats.unlockedGames.includes("blackjack")}
           />
           <ShopCard
             name="Plinko"
             price={500}
-            description="Get to play Plinko, the funnest game of all time."
+            description="Drop balls and pray"
             onBuy={onPlinkoUpgrade}
             disabled={stats.unlockedGames.includes("plinko")}
           />
           <ShopCard
             name="Hilo"
             price={100}
-            description="Get to play Hilo, the funnest game of all time."
+            description="Use you intuition to decide if the next card is higher or lower"
             onBuy={onHiloUpgrade}
             disabled={stats.unlockedGames.includes("hilo")}
           />
@@ -128,6 +128,14 @@ const Shop = ({ setScreen }) => {
             description="Reset your clicker to 0.01 if you want to for whatever reason"
             onBuy={() => {
               statsDispatch({ type: "setClickerPower", new: 0.01 });
+            }}
+          />
+          <ShopCard
+            name="Reset Stack"
+            price={0}
+            description="Reset your stack to nothing if you want to for whatever reason"
+            onBuy={() => {
+              localStorage.setItem("storedStack", []);
             }}
           />
         </div>

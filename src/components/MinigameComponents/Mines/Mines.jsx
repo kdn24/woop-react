@@ -101,7 +101,7 @@ const Mines = () => {
         24: 25,
       };
   const multiplierOffset = 1.05;
-  const allInBonus = 1.2;
+  const allInBonus = 1.25;
 
   const [curTile, setCurTile] = useState(0);
   const hardKeyRef = useRef();
@@ -147,10 +147,13 @@ const Mines = () => {
       setTileStatus(updatedStatus);
 
       let newBet = vars.bet;
-      newBet *= minesToMulti[vars.mineCount] * multiplierOffset;
-      if (vars.allIn) newBet *= allInBonus;
+      let mult = minesToMulti[vars.mineCount] * multiplierOffset;
+      if (vars.allIn) mult = mult ** allInBonus;
+      newBet *= mult;
       newBet = roundTo(newBet, 2);
       dispatch({ type: "setBet", new: newBet });
+
+      statsDispatch({ type: "setMinesWins", new: stats.minesWins + 1 });
     }
 
     // handle curTile
@@ -158,7 +161,6 @@ const Mines = () => {
     while (newClickedTiles.includes(`tile-${newCurTile}`)) {
       newCurTile += 1;
     }
-    console.log(newCurTile);
     setCurTile(newCurTile);
   }
 

@@ -6,6 +6,7 @@ import Main from "./components/Main/Main.jsx";
 import Games from "./components/Games/Games.jsx";
 import Stack from "./components/Upgrades/Stack/Stack.jsx";
 import Shop from "./components/Upgrades/Shop/Shop.jsx";
+import Help from "./components/Upgrades/Help/Help.jsx";
 import Stats from "./components/Stats/Stats.jsx";
 import LevelDisplay from "./components/LevelDisplay/LevelDisplay.jsx";
 import { BasicSkin } from "./assets/BasicSkin.jsx";
@@ -75,7 +76,36 @@ const initialStats = {
     localStorage.getItem("xp") != null
       ? parseFloat(localStorage.getItem("xp"))
       : 0,
-  level: 0,
+  level:
+    localStorage.getItem("curObjective") != null
+      ? parseInt(localStorage.getItem("curObjective")) + 1
+      : 1,
+  curObjective:
+    localStorage.getItem("curObjective") != null
+      ? parseInt(localStorage.getItem("curObjective"))
+      : 0,
+  stackHeight: 0,
+  stackWorth: 0,
+  climbSuperWins:
+    localStorage.getItem("climbSuperWins") != null
+      ? parseInt(localStorage.getItem("climbSuperWins"))
+      : 0,
+  minesWins:
+    localStorage.getItem("minesWins") != null
+      ? parseInt(localStorage.getItem("minesWins"))
+      : 0,
+  blackjackWins:
+    localStorage.getItem("blackjackWins") != null
+      ? parseInt(localStorage.getItem("blackjackWins"))
+      : 0,
+  plinkoSuperWins:
+    localStorage.getItem("plinkoSuperWins") != null
+      ? parseInt(localStorage.getItem("plinkoSuperWins"))
+      : 0,
+  hiloCardBest:
+    localStorage.getItem("hiloCardBest") != null
+      ? parseInt(localStorage.getItem("hiloCardBest"))
+      : 0,
 };
 
 const App = () => {
@@ -88,14 +118,10 @@ const App = () => {
     curStats.current = stats;
   }, [stats]);
 
-  // set skin; set lastLogin to today
+  // set skin
   useEffect(() => {
     setSkin(MidnightSkin);
   }, []);
-
-  useEffect(() => {
-    console.log("change");
-  }, [stats.hardKey]);
 
   useEffect(() => {
     localStorage.setItem("unlockedGames", stats.unlockedGames);
@@ -118,14 +144,35 @@ const App = () => {
   }, [stats.clickerPower]);
 
   useEffect(() => {
-    localStorage.setItem("xp", stats.xp);
-  }, [stats.xp]);
+    localStorage.setItem("curObjective", stats.curObjective);
+  }, [stats.curObjective]);
+
+  useEffect(() => {
+    localStorage.setItem("climbSuperWins", stats.climbSuperWins);
+  }, [stats.climbSuperWins]);
+
+  useEffect(() => {
+    localStorage.setItem("minesWins", stats.minesWins);
+  }, [stats.minesWins]);
+
+  useEffect(() => {
+    localStorage.setItem("blackjackWins", stats.blackjackWins);
+  }, [stats.blackjackWins]);
+
+  useEffect(() => {
+    localStorage.setItem("plinkoSuperWins", stats.plinkoSuperWins);
+  }, [stats.plinkoSuperWins]);
+
+  useEffect(() => {
+    localStorage.setItem("hiloCardBest", stats.hiloCardBest);
+  }, [stats.hiloCardBest]);
 
   return (
     <StatsContext.Provider value={stats}>
       <StatsDispatchContext.Provider value={dispatch}>
         {screen == "stack" ? <Stack setScreen={setScreen} /> : null}
         {screen == "shop" ? <Shop setScreen={setScreen} /> : null}
+        {screen == "help" ? <Help setScreen={setScreen} /> : null}
         <Score></Score>
         <div id="game-board">
           <Upgrades setScreen={setScreen}></Upgrades>

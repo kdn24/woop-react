@@ -248,6 +248,8 @@ const Blackjack = () => {
     dispatch({ type: "setBet", new: newBet });
 
     setGameOver(true);
+
+    statsDispatch({ type: "setBlackjackWins", new: stats.blackjackWins + 1 });
   }
 
   function superWinGame() {
@@ -259,6 +261,9 @@ const Blackjack = () => {
     dispatch({ type: "setBet", new: newBet });
 
     setGameOver(true);
+    console.log("yurt bljc");
+
+    statsDispatch({ type: "setBlackjackWins", new: stats.blackjackWins + 1 });
   }
 
   function tieGame() {

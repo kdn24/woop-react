@@ -25,9 +25,21 @@ export function StatsReducer(stats, action) {
       return { ...stats, xp: roundTo(stats.xp + action.increment, 2) };
     case "setLevel":
       return { ...stats, level: action.new };
-    case "hardKeyClick":
-      return { ...stats, hardKey: !stats.hardKey };
-    case "setHardKey":
-      return { ...stats, hardkey: action.function };
+    case "setCurObjective":
+      return { ...stats, curObjective: action.new };
+    case "setStackHeight":
+      return { ...stats, stackHeight: action.new };
+    case "setStackWorth":
+      return { ...stats, stackWorth: action.new };
+    case "setClimbSuperWins":
+      return { ...stats, climbSuperWins: action.new };
+    case "setMinesWins":
+      return { ...stats, minesWins: action.new };
+    case "setBlackjackWins":
+      return { ...stats, blackjackWins: action.new };
+    case "setPlinkoSuperWins":
+      return { ...stats, plinkoSuperWins: action.new };
+    case "setHiloCardBest":
+      return { ...stats, hiloCardBest: action.new };
   }
 }
