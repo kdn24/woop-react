@@ -50,9 +50,9 @@ const Climb = ({ steps = 5 }) => {
   ];
   const [stepStatus, setStepStatus] = useState(Array(steps).fill(""));
   const stepToChance = stats.easyMode
-    ? [93, 82, 75, 62, 33] //
-    : [91, 77, 65, 46, 25]; //
-  const stepToMultiplier = [1.25, 1.5, 2 , 3, 10];
+    ? [93, 81 69, 42, 33] //
+    : [90, 78, 60, 33, 25]; //
+  const stepToMultiplier = [1.1, 1.25, 2 , 3, 10];
   const allInBonus = 1.4;
 
   const hardKeyRef = useRef();
