@@ -19,7 +19,8 @@ const Help = ({ setScreen }) => {
           <p>
             Stacks is a game about making as much money as possible. The richer
             you are, the more money you make, but you could lose it all at any
-            time {"(if you're dumb)."}
+            time {"(if you're dumb)."} Stacks was made as an alternative to real
+            online gambling to help redirect people's addictions.
           </p>
           <h2>How do I start getting {"(fake)"} money?</h2>
           <p>
@@ -53,10 +54,6 @@ const Help = ({ setScreen }) => {
             The betting system used in climb is used throughout the rest of the
             other games, and should be pretty self explanatory.
           </p>
-          <h2>What are the probablities for me to win big?</h2>
-          <p>idk</p>
-          <h2>Can I use real money in this game?</h2>
-          <p>no. that was a dumb question.</p>
         </div>
       </div>
     </>

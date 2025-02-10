@@ -44,3 +44,17 @@
 #help-body p {
   margin: 10px 0;
 }
+
+@media (max-width: 700px) {
+  #help-window {
+    width: 80%;
+    height: 80vh;
+    left: calc(20% / 2);
+    top: calc(20% / 2);
+
+    background-color: var(--main-bg);
+
+    position: absolute;
+    z-index: 1;
+  }
+}

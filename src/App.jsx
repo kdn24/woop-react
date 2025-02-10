@@ -7,6 +7,7 @@ import Games from "./components/Games/Games.jsx";
 import Stack from "./components/Upgrades/Stack/Stack.jsx";
 import Shop from "./components/Upgrades/Shop/Shop.jsx";
 import Help from "./components/Upgrades/Help/Help.jsx";
+import itemList from "./components/Upgrades/Stack/Items.jsx";
 import Stats from "./components/Stats/Stats.jsx";
 import LevelDisplay from "./components/LevelDisplay/LevelDisplay.jsx";
 import { BasicSkin } from "./assets/BasicSkin.jsx";
@@ -111,6 +112,12 @@ const initialStats = {
 const App = () => {
   const [stats, dispatch] = useReducer(StatsReducer, initialStats);
   const [screen, setScreen] = useState("");
+  const [stackIds, setStackIds] = useState(() => {
+    const storedStack = localStorage.getItem("storedStack");
+    return storedStack != [""] && storedStack != null
+      ? storedStack.split(",")
+      : [];
+  });
 
   const curStats = useRef(stats);
 
@@ -118,9 +125,28 @@ const App = () => {
     curStats.current = stats;
   }, [stats]);
 
-  // set skin
+  // set skin; calculate height and worth of stack
   useEffect(() => {
     setSkin(MidnightSkin);
+
+    // calculate total height of stack
+    let total = 0;
+    stackIds.forEach((id) => {
+      if (id != "ak1") {
+        total += itemList[id].height / 2;
+      }
+    });
+    total = Math.round(total / 12);
+    dispatch({ type: "setStackHeight", new: total });
+
+    // calculate total worth of stack
+    let worth = 0;
+    stackIds.forEach((id) => {
+      if (id != "ak1") {
+        worth += itemList[id].price;
+      }
+    });
+    dispatch({ type: "setStackWorth", new: worth });
   }, []);
 
   useEffect(() => {

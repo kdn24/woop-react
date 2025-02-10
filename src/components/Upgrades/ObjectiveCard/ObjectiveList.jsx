@@ -5,18 +5,18 @@ export const objectivesList = [
     stat: "score",
   },
   {
-    total: 25,
-    description: "Own $25 worth of stack items",
+    total: 20,
+    description: "Own $20 worth of stack items",
     stat: "stackWorth",
   },
   {
-    total: 10,
-    description: "Reach a stack height of 10ft",
+    total: 5,
+    description: "Reach a stack height of 5ft",
     stat: "stackHeight",
   },
   {
-    total: 0.03,
-    description: "Gain at least 3 pennies worth of money per clicker click",
+    total: 0.02,
+    description: "Gain at least 2 pennies worth of money per clicker click",
     stat: "clickerPower",
   },
   {
@@ -40,7 +40,7 @@ export const objectivesList = [
     stat: "hiloCardBest",
   },
   {
-    total: 50,
+    total: 30,
     description: "Make your stack 50ft tall",
     stat: "stackHeight",
   },
@@ -55,8 +55,8 @@ export const objectivesList = [
     stat: "minesWins",
   },
   {
-    total: 90,
-    description: "Make your stack as tall as a blue whale",
+    total: 50,
+    description: "Make your stack 50ft tall",
     stat: "stackHeight",
   },
   {
