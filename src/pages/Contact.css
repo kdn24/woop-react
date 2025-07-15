@@ -1,0 +1,9 @@
+#contact-page {
+  padding: 3rem 10rem;
+}
+
+@media (max-width: 700px) {
+  #contact-page {
+    padding: 1rem 2rem;
+  }
+}

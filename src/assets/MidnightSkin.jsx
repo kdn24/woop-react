@@ -1,5 +1,6 @@
 export const MidnightSkin = {
   "main-text": "rgb(254, 248, 236)",
+  "main-hover-text": "rgb(220, 210, 200)",
   "main-bg": "rgb(28, 32, 34)",
   "button-bg": "rgb(57, 60, 66)",
   "button-hover-bg": "rgb(72, 76, 84)",

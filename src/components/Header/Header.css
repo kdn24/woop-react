@@ -3,5 +3,57 @@
   display: flex;
   font-size: xx-large;
   justify-content: space-between;
-  padding: 0.8rem 1rem;
+  padding: 0rem 1rem;
+}
+
+#title {
+  padding: 0;
+  margin: 0;
+}
+
+#main-nav {
+  width: 30%;
+  display: flex;
+  align-items: center;
+}
+#nav-list {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0 0.5rem 0.5rem 0;
+  margin: 0;
+  align-items: center;
+}
+
+#nav-list li a {
+  font-size: medium;
+  color: var(--main-text);
+  text-decoration: none;
+  text-align: center;
+}
+
+#nav-list li a:hover {
+  color: var(--main-hover-text);
+  text-decoration: none;
+}
+
+#logo-img {
+  height: 50px;
+  width: 50px;
+  margin-right: 1rem;
+}
+
+#logo-title-container {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  #nav-list li a {
+    font-size: calc(1.8vw + 0.003rem);
+    color: var(--main-text);
+    text-decoration: none;
+    text-align: center;
+  }
 }

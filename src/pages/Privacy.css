@@ -1,0 +1,9 @@
+#privacy-page {
+  padding: 3rem 10rem;
+}
+
+@media (max-width: 700px) {
+  #privacy-page {
+    padding: 1rem 2rem;
+  }
+}

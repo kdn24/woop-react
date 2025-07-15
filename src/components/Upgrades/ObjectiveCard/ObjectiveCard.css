@@ -23,7 +23,7 @@
 }
 
 #objective-card-label {
-  font-size: 35px;
+  font-size: calc(1rem + 1.5vw);
   margin: 15px 0 0;
 }
 

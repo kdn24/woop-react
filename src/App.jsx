@@ -1,5 +1,4 @@
 import { useState, createContext, useEffect, useReducer, useRef } from "react";
-import Header from "./components/Header/Header.jsx";
 import Score from "./components/Score/Score.jsx";
 import Upgrades from "./components/Upgrades/Upgrades.jsx";
 import Main from "./components/Main/Main.jsx";
