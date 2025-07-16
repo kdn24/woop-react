@@ -6,7 +6,7 @@ const Header = () => {
   return (
     <header id="main-header">
       <div id="logo-title-container">
-        <img src=".../public/Logo.png" alt="Logo" id="logo-img" />
+        <img src="../public/Logo.png" alt="Logo" id="logo-img" />
         <h3 id="title">STACKS</h3>
       </div>
 
